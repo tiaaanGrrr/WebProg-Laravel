@@ -132,9 +132,9 @@ img { max-width: 100%; height: auto; }
   background: rgba($ivory, .82); backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid rgba($gold, .18);
   .nav-link {
-    font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: $body-color; position: relative; padding-inline: .9rem !important;
+    font-size: 1.15rem; font-weight: 600; letter-spacing: .06em; color: $body-color; position: relative; padding-inline: 1.2rem !important;
     &::after {
-      content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .25rem; height: 2px;
+      content: ""; position: absolute; left: 1.2rem; right: 1.2rem; bottom: .25rem; height: 2px;
       background: var(--cs-gold-gradient); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--cs-ease);
     }
     &:hover::after, &.active::after { transform: scaleX(1); transform-origin: left; }
@@ -152,14 +152,14 @@ img { max-width: 100%; height: auto; }
   .search-pill .bi { color: rgba($ivory, .6); }
 }
 .brand__mark {
-  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 30% 30%, $crimson-glow, $crimson-deep); box-shadow: 0 0 0 2px rgba($gold, .5), 0 6px 18px rgba($crimson, .4);
-  img { width: 22px; height: 22px; filter: brightness(1.4); }
+  img { width: 30px; height: 30px; filter: brightness(1.4); }
 }
-.brand__name { font-family: $font-family-display; font-weight: 700; color: $crimson; letter-spacing: .06em; line-height: 1; font-size: 1.05rem; }
-.brand__tagline { display: block; font-size: .58rem; letter-spacing: .32em; color: $gold-dark; text-transform: uppercase; margin-top: .3rem; }
+.brand__name { font-family: $font-family-display; font-weight: 700; color: $crimson; letter-spacing: .06em; line-height: 1; font-size: 1.45rem; }
+.brand__tagline { display: block; font-size: .7rem; letter-spacing: .32em; color: $gold-dark; text-transform: uppercase; margin-top: .3rem; }
 .nav-icon-btn {
-  position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba($gold, .35); background: transparent;
+  position: relative; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba($gold, .35); background: transparent; font-size: 1.3rem;
   display: inline-grid; place-items: center; color: $body-color; transition: all .35s var(--cs-ease);
   &:hover { background: $crimson; color: #fff; border-color: $crimson; }
   &.bump { animation: bump .5s var(--cs-ease); }
@@ -170,10 +170,16 @@ img { max-width: 100%; height: auto; }
   background: var(--cs-gold-gradient); color: $ink; font-size: .7rem; font-weight: 700; display: grid; place-items: center;
 }
 .search-pill {
-  .form-control { border-radius: 999px; padding-left: 2.6rem; background: rgba(#fff, .7); min-width: 230px; font-size: .85rem; padding-block: .6rem; }
+  .form-control { border-radius: 999px; padding-left: 2.6rem; background: rgba(#fff, .7); min-width: 250px; font-size: 1.05rem; padding-block: .7rem; }
   .bi { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: $muted; }
 }
-.main-offset { padding-top: 120px; }
+.site-navbar .nav-link { white-space: nowrap; }
+// Layar 1200–1399px: rapatkan menu & pencarian agar navbar besar tetap muat satu baris
+@include media-breakpoint-only(xl) {
+  .site-navbar .nav-link { padding-inline: .8rem !important; &::after { left: .8rem; right: .8rem; } }
+  .site-navbar .search-pill .form-control { min-width: 180px; }
+}
+.main-offset { padding-top: 130px; }
 .breadcrumb a { text-decoration: none; }
 a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
 // Navbar lebih ringkas di layar kecil

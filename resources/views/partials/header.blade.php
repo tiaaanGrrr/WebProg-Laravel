@@ -1,11 +1,9 @@
 @php
     $menu = [
         ['label' => 'Beranda', 'url' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Hio & Dupa', 'url' => route('products.index', ['category' => 'hio']), 'active' => request('category') === 'hio'],
-        ['label' => 'Lilin', 'url' => route('products.index', ['category' => 'lilin']), 'active' => request('category') === 'lilin'],
-        ['label' => 'Kertas', 'url' => route('products.index', ['category' => 'kertas']), 'active' => request('category') === 'kertas'],
         ['label' => 'Paket', 'url' => route('products.index', ['category' => 'paket']), 'active' => request('category') === 'paket'],
-        ['label' => 'Semua Produk', 'url' => route('products.index'), 'active' => request()->routeIs('products.*') && ! request('category')],
+        // Hio, Lilin, Kertas dll. cukup lewat filter kategori di halaman Semua Produk
+        ['label' => 'Semua Produk', 'url' => route('products.index'), 'active' => request()->routeIs('products.*') && request('category') !== 'paket'],
         ['label' => 'Tentang', 'url' => route('home').'#tentang-kami', 'active' => false],
     ];
     $announcements = [
