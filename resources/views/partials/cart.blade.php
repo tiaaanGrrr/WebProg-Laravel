@@ -1,25 +1,31 @@
-<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-caption">
-    <header class="cart-dialog__header">
+<div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="cart-panel" aria-labelledby="cart-title">
+    <div class="offcanvas-header">
         <div>
-            <h2 id="cart-title">Keranjang Anda</h2>
-            <p class="cart-dialog__caption" id="cart-caption">Pilihan produk Anda tersimpan di browser ini.</p>
+            <h2 class="offcanvas-title h5 mb-1" id="cart-title"><i class="bi bi-bag me-2"></i>Keranjang Anda</h2>
+            <p class="small mb-0 opacity-75">Pilihan produk tersimpan di browser ini.</p>
         </div>
-        <form method="dialog">
-            <button class="cart-close" type="submit" aria-label="Tutup keranjang">&times;</button>
-        </form>
-    </header>
-    <p class="cart-empty" id="cart-empty">Keranjang masih kosong. Pilih perlengkapan yang Anda butuhkan.</p>
-    <div class="cart-items" id="cart-items"></div>
-    <footer class="cart-dialog__footer">
-        <p class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">Rp 0</strong></p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup keranjang"></button>
+    </div>
+    <div class="offcanvas-body" data-lenis-prevent>
+        <div class="text-center py-5" id="cart-empty">
+            <div class="display-4 text-gold mb-3"><i class="bi bi-bag-heart"></i></div>
+            <p class="text-muted-warm">Keranjang masih kosong. Pilih perlengkapan yang Anda butuhkan.</p>
+            <a class="btn btn-primary btn-sm" href="{{ route('products.index') }}">Lihat Koleksi</a>
+        </div>
+        <div id="cart-items"></div>
+    </div>
+    <div class="offcanvas-footer">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-semibold">Subtotal</span>
+            <strong class="price fs-4" id="cart-subtotal">Rp 0</strong>
+        </div>
         <form action="{{ route('checkout.preview') }}" method="POST" data-checkout-cart>
             @csrf
             <div data-checkout-inputs></div>
-            <button class="site-button site-button--full" type="submit" data-checkout-button disabled>LANJUT KE CHECKOUT</button>
+            <button class="btn btn-primary btn-shine w-100" type="submit" data-checkout-button disabled>Lanjut ke Checkout <i class="bi bi-arrow-right ms-1"></i></button>
         </form>
-        <p class="cart-note">Pesanan demo untuk tugas kuliah, tanpa pembayaran.</p>
-        @guest('customer')<p class="cart-note">Masuk atau daftar sebagai pembeli untuk melanjutkan checkout. Isi keranjang tetap tersimpan.</p>@endguest
-        <a class="cart-history-link" href="{{ route('orders.index') }}">Lihat Pesanan Saya</a>
-        <noscript>Aktifkan JavaScript untuk menggunakan keranjang dan checkout.</noscript>
-    </footer>
-</dialog>
+        <p class="small text-muted-warm mt-2 mb-1">Pesanan demo untuk tugas kuliah, tanpa pembayaran.</p>
+        @guest('customer')<p class="small text-muted-warm mb-1">Masuk atau daftar sebagai pembeli untuk melanjutkan checkout. Isi keranjang tetap tersimpan.</p>@endguest
+        <a class="small" href="{{ route('orders.index') }}">Lihat Pesanan Saya</a>
+    </div>
+</div>

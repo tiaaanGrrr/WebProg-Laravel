@@ -1,0 +1,73 @@
+// ============================================================
+//  Palet & token desain "Cahaya Sembahyang"
+//  Ubah warna di sini → seluruh Bootstrap ikut berubah.
+// ============================================================
+$crimson:      #8b1e21;
+$crimson-deep: #5c0d12;
+$crimson-glow: #c8262c;
+$ink:          #14070a;
+$gold:         #c9973f;
+$gold-light:   #f1d48a;
+$gold-dark:    #8f6420;
+$ivory:        #fbf7f0;
+$paper:        #f3eadb;
+$muted:        #6f625a;
+
+// ---------- Override variabel Bootstrap ----------
+$primary:   $crimson;
+$secondary: $gold;
+$dark:      $ink;
+$light:     $ivory;
+$danger:    #b42318;
+$success:   #2f7d4f;
+$warning:   #d99a1e;
+$info:      #3a6d8c;
+
+$custom-colors: (
+  "gold": $gold,
+  "ink": $ink,
+  "crimson-deep": $crimson-deep,
+  "paper": $paper,
+);
+
+$body-bg:    $ivory;
+$body-color: #2a1d18;
+$link-color: $crimson;
+$link-hover-color: $crimson-deep;
+$link-decoration: none;
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-display:    "Cinzel", "Noto Serif SC", Georgia, serif;
+$font-family-cjk:        "Noto Serif SC", "Songti SC", "SimSun", serif;
+$headings-font-family:   $font-family-display;
+$headings-font-weight:   700;
+$headings-color:         $crimson;
+
+$border-radius:    .75rem;
+$border-radius-sm: .5rem;
+$border-radius-lg: 1.25rem;
+$border-color:     #e8dccb;
+
+$btn-padding-y: .8rem;
+$btn-padding-x: 1.6rem;
+$btn-font-weight: 600;
+$btn-font-size: .82rem;
+$btn-border-radius: 999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+
+$input-padding-y: .8rem;
+$input-padding-x: 1rem;
+$input-bg: #fff;
+$input-border-color: $border-color;
+$input-focus-border-color: $gold;
+$input-focus-box-shadow: 0 0 0 .25rem rgba($gold, .2);
+$form-label-font-weight: 600;
+
+$card-border-color: $border-color;
+$card-border-radius: 1.25rem;
+
+$offcanvas-horizontal-width: 440px;
+$navbar-padding-y: 1rem;
+$box-shadow: 0 .75rem 2rem rgba($ink, .08);
+$box-shadow-lg: 0 1.5rem 4rem rgba($ink, .16);

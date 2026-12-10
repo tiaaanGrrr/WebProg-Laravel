@@ -13,6 +13,10 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         $products = [
+            ['Hio Gaharu Wangi Lembut (Isi 300)', 'Hio & Incense', 'Hio gaharu dengan aroma lembut dan asap tipis, cocok untuk sembahyang pagi dan sore.', 89000, 'category-hio.jpg'],
+            ['Lilin Teratai Merah Set 6', 'Lilin Sembahyang', 'Enam lilin teratai merah untuk altar, menyala tenang hingga 6 jam.', 45000, 'category-lilin.jpg'],
+            ['Kertas Perak Gin Cua (Isi 100)', 'Kertas Sembahyang', 'Kertas perak untuk sembahyang leluhur dan Ceng Beng.', 55000, 'category-kertas.jpg'],
+            ['Hiolo Kuningan Ukir Naga', 'Aksesoris Rupang', 'Hiolo (tempat dupa) kuningan berkaki tiga dengan ukiran naga, diameter 12 cm.', 350000, 'category-aksesoris.jpg'],
             ['Hio Cendana Australia Premium', 'Hio & Incense', 'Dupa hio cendana untuk peribadatan harian.', 125000, 'product-hio.jpg'],
             ['Lilin Merah Naga Ukir 24 Jam', 'Lilin Sembahyang', 'Sepasang lilin merah ukir naga untuk altar keluarga.', 185000, 'product-lilin.jpg'],
             ['Kertas Emas Kim Cua Tebal (Isi 100)', 'Kertas Sembahyang', 'Kertas sembahyang emas tebal isi 100 lembar.', 65000, 'product-kertas.jpg'],
