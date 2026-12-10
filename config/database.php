@@ -86,8 +86,10 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            // DATABASE_URL diisi otomatis oleh integrasi Neon di Vercel.
-            'url' => env('DB_URL', env('DATABASE_URL')),
+            // Diisi otomatis oleh integrasi Neon di Vercel. Pakai koneksi langsung (UNPOOLED):
+            // pooler PgBouncer mode transaksi bentrok dengan DEALLOCATE prepared statement dari PDO
+            // sehingga transaksi gagal (SQLSTATE 25P02).
+            'url' => env('DB_URL', env('DATABASE_URL_UNPOOLED', env('DATABASE_URL'))),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
