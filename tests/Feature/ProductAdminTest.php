@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -58,7 +59,7 @@ class ProductAdminTest extends TestCase
         $this->get('/admin/products/'.$product->id.'/edit')->assertOk()->assertSee($product->name);
     }
 
-    public function test_admin_can_create_product_with_locally_served_image(): void
+    public function test_admin_can_create_product_with_database_served_image(): void
     {
         Storage::fake('local');
         $data = Product::factory()->make()->only(['name', 'category', 'description', 'price', 'stock']);
@@ -66,8 +67,10 @@ class ProductAdminTest extends TestCase
         $this->actingAs($this->admin())->post('/admin/products', $data)->assertRedirect('/admin/products');
         $product = Product::sole();
         $this->assertDatabaseHas('products', ['name' => $data['name'], 'price' => $data['price']]);
-        Storage::disk('local')->assertExists(substr($product->image, 8));
-        $this->get('/'.$product->image)->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->assertDatabaseHas('product_images', ['filename' => substr($product->image, 17), 'mime_type' => 'image/jpeg']);
+        $response = $this->get('/'.$product->image)->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Content-Type', 'image/jpeg');
+        $this->assertSame(file_get_contents(public_path('images/cahaya/product-hio.jpg')), $response->getContent());
+        Storage::disk('local')->assertDirectoryEmpty('products');
         $this->get('/')->assertOk()->assertSee($data['name'])->assertSee('database-'.$product->id);
         $this->get('/products')->assertOk()->assertSee($data['name'])->assertSee('database-'.$product->id);
     }
@@ -83,16 +86,26 @@ class ProductAdminTest extends TestCase
         $data['image'] = new UploadedFile(public_path('images/cahaya/product-hio.jpg'), 'new.jpg', 'image/jpeg', null, true);
         $this->put('/admin/products/'.$product->id, $data)->assertRedirect('/admin/products');
         $product->refresh();
-        $oldUpload = substr($product->image, 8);
-        Storage::disk('local')->assertExists($oldUpload);
+        $oldUpload = substr($product->image, 17);
+        $this->assertDatabaseHas('product_images', ['filename' => $oldUpload]);
         $data['image'] = new UploadedFile(public_path('images/cahaya/product-lilin.jpg'), 'replacement.jpg', 'image/jpeg', null, true);
         $this->put('/admin/products/'.$product->id, $data)->assertRedirect('/admin/products');
-        Storage::disk('local')->assertMissing($oldUpload);
+        $this->assertDatabaseMissing('product_images', ['filename' => $oldUpload]);
+        $this->get('/uploads/products/'.$oldUpload)->assertNotFound();
         $product->refresh();
-        $upload = substr($product->image, 8);
+        $upload = substr($product->image, 17);
         $this->delete('/admin/products/'.$product->id)->assertRedirect('/admin/products');
         $this->assertModelMissing($product);
-        Storage::disk('local')->assertMissing($upload);
+        $this->assertDatabaseCount('product_images', 0);
+        $this->assertDatabaseMissing('product_images', ['filename' => $upload]);
+    }
+
+    public function test_legacy_local_upload_is_still_served(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('products/legacy123.jpg', file_get_contents(public_path('images/cahaya/product-hio.jpg')));
+        $this->get('/uploads/products/legacy123.jpg')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->get('/uploads/products/missing123.jpg')->assertNotFound();
     }
 
     public function test_invalid_product_is_not_saved(): void
@@ -105,7 +118,7 @@ class ProductAdminTest extends TestCase
         $data['image'] = UploadedFile::fake()->create('bad.txt', 1, 'text/plain');
         $this->post('/admin/products', $data)->assertSessionHasErrors(['stock' => 'Stok tidak boleh negatif.', 'price' => 'Harga minimal Rp 1.', 'image']);
         $this->assertDatabaseCount('products', 0);
-        Storage::disk('local')->assertDirectoryEmpty('products');
+        $this->assertDatabaseCount('product_images', 0);
     }
 
     public function test_out_of_stock_products_are_hidden_and_content_is_escaped(): void

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProductRequest;
 use App\Models\Product;
+use App\Models\ProductImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -62,7 +63,7 @@ class AdminProductController extends Controller
     public function store(ProductRequest $request): RedirectResponse
     {
         $data = $request->safe()->except('image');
-        $data['image'] = 'uploads/'.$request->file('image')->store('products', 'local');
+        $data['image'] = ProductImage::storeUpload($request->file('image'));
         Product::create($data);
 
         return redirect()->route('admin.products.index')->with('status', 'Produk berhasil ditambahkan.');
@@ -84,7 +85,7 @@ class AdminProductController extends Controller
         $data = $request->safe()->except('image');
         $oldImage = $product->image;
         if ($request->hasFile('image')) {
-            $data['image'] = 'uploads/'.$request->file('image')->store('products', 'local');
+            $data['image'] = ProductImage::storeUpload($request->file('image'));
         }
         $product->update($data);
         if (isset($data['image'])) {
@@ -109,6 +110,8 @@ class AdminProductController extends Controller
     private function deleteUpload(string $image): void
     {
         if (str_starts_with($image, 'uploads/products/')) {
+            ProductImage::where('filename', substr($image, strlen('uploads/products/')))->delete();
+            // Upload lama (sebelum pindah ke database) masih ada di disk lokal.
             Storage::disk('local')->delete(substr($image, strlen('uploads/')));
         }
     }

@@ -11,6 +11,7 @@ use App\Http\Controllers\CustomerRegistrationController;
 use App\Http\Controllers\CustomerSessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
+use App\Models\ProductImage;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,6 +34,17 @@ Route::middleware(['auth:customer', 'can:shop'])->group(function (): void {
 });
 
 Route::get('/uploads/products/{filename}', function (string $filename) {
+    $image = ProductImage::where('filename', $filename)->first();
+    if ($image) {
+        // Nama file acak dan tidak pernah berubah, jadi aman di-cache lama oleh browser/CDN.
+        return response(base64_decode($image->data), 200, [
+            'Content-Type' => $image->mime_type,
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    // Upload lama (sebelum pindah ke database) masih dilayani dari disk lokal.
     abort_unless(Storage::disk('local')->exists('products/'.$filename), 404);
 
     return Storage::disk('local')->response('products/'.$filename, null, ['X-Content-Type-Options' => 'nosniff']);

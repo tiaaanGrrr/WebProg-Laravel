@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Di Vercel, request HTTPS diteruskan lewat proxy; percayai header X-Forwarded-* supaya URL aset tetap https.
+        $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo(fn (Request $request): string => $request->is('admin', 'admin/*') ? route('login') : route('customer.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
