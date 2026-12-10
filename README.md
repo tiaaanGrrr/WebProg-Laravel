@@ -1,58 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cahaya Sembahyang — Website UMKM Perlengkapan Sembahyang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek mata kuliah **Web Programming**: toko online UMKM alat sembahyang Tionghoa.
+Dibangun dengan **Laravel 13 + Bootstrap 5**, ditambah **efek 3D React Three Fiber** di halaman beranda.
 
-## About Laravel
+Backend (produk, keranjang, checkout, akun pembeli, panel admin, laporan) berasal dari repo
+`tiaaanGrrr/WebProg-Laravel`. Versi ini merombak **seluruh tampilan** dan menambahkan efek mewah.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Yang baru di versi ini
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Bagian | Isi |
+|---|---|
+| **Hero 3D** | Hiolo kuningan berkaki tiga, 3 batang hio dengan bara menyala, asap dupa (shader partikel), lentera merah berayun, debu emas, efek *bloom*. Kamera mengikuti kursor & scroll. |
+| **Lentera 3D** | Section hitung mundur **Imlek 2578 (6 Feb 2027)** dengan lentera 3D interaktif. |
+| **Animasi** | Preloader segel emas, *smooth scroll* (Lenis), judul muncul per kata (GSAP), parallax, kartu produk *3D tilt* + kilau, tombol magnetik, counter angka, pita berjalan, cahaya kursor. |
+| **Bootstrap 5** | Dikustom lewat SCSS (`resources/scss/_variables.scss`): navbar, offcanvas keranjang, toast, dropdown, form, tabel, pagination. |
+| **Halaman** | Beranda, katalog (filter kategori + cari + urutkan), detail produk (zoom gambar), checkout, pesanan saya, login/daftar, panel admin bergaya sidebar. |
+| **Hemat performa** | three.js hanya dimuat di beranda; kualitas 3D turun otomatis jika FPS rendah; render berhenti saat kanvas tidak terlihat; menghormati *prefers-reduced-motion*. |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 1. Persiapan (sekali saja)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Install di laptop:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **PHP 8.4 atau lebih baru** + **Composer** → paling mudah pakai [Laravel Herd](https://herd.laravel.com) (Windows/Mac) atau Laragon.
+   > ⚠️ `composer.lock` memakai Symfony 8 yang **wajib PHP ≥ 8.4**. Jika PHP-mu 8.3, jalankan `composer update` (bukan `composer install`).
+2. **Node.js 20+** (sudah termasuk npm) → https://nodejs.org
+3. **VS Code** + extension yang disarankan:
+   - *Laravel* (resmi) atau *Laravel Blade Snippets*
+   - *PHP Intelephense*
+   - *ES7+ React/Redux/React-Native snippets*
+   - *SCSS IntelliSense*
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Cek di terminal:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php -v        # harus 8.4.x atau lebih
+composer -V
+node -v
+npm -v
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 2. Buka proyek di VS Code
 
-## Contributing
+1. Ekstrak `cahaya-sembahyang.zip` ke folder kerja, misalnya `D:\Kuliah\WebProg\cahaya-sembahyang`.
+2. VS Code → **File → Open Folder…** → pilih folder tersebut.
+3. Buka terminal: **Terminal → New Terminal** (Ctrl + `).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 3. Install & jalankan
 
-## Code of Conduct
+Jalankan **berurutan** di terminal VS Code:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+npm install
 
-## Security Vulnerabilities
+# Windows (PowerShell): copy .env.example .env
+cp .env.example .env
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Database SQLite (bawaan, tanpa XAMPP)
+php artisan migrate --seed
+```
 
-## License
+> Di Windows, jika `migrate` bertanya *"database.sqlite does not exist, create it?"* jawab **yes**.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Lalu buka **dua terminal** (klik ikon ➕ di panel terminal):
+
+```bash
+# Terminal 1 — server Laravel
+php artisan serve
+
+# Terminal 2 — Vite (Bootstrap, SCSS, React 3D) dengan hot reload
+npm run dev
+```
+
+Buka **http://127.0.0.1:8000** 🎉
+
+> Untuk presentasi/deploy tanpa `npm run dev`, jalankan sekali `npm run build`.
+
+## 4. Buat akun admin
+
+```bash
+php artisan app:create-admin admin@toko.test
+```
+
+Masukkan password saat diminta, lalu login di **http://127.0.0.1:8000/admin/login**.
+
+## 5. (Opsional) Pakai MySQL / XAMPP
+
+Ubah `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cahaya_sembahyang
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database `cahaya_sembahyang` di phpMyAdmin, lalu `php artisan migrate:fresh --seed`.
+
+## 6. ⚠️ Yang perlu kalian isi sendiri
+
+| Apa | Di mana |
+|---|---|
+| Nama toko, alamat, telepon, WhatsApp, email, Instagram, link Shopee | `.env` (bagian `TOKO_…`) atau `config/toko.php` |
+| Foto produk asli toko | Upload lewat **Admin → Kelola Produk**, atau ganti file di `public/images/cahaya/` |
+| Daftar produk & harga asli | Admin panel, atau `database/seeders/ProductSeeder.php` |
+| Testimoni pelanggan asli | `resources/views/home.blade.php` (bagian *TESTIMONI*) |
+| Cerita/sejarah toko | `resources/views/home.blade.php` (bagian *HERITAGE*) |
+| Tanggal Imlek berikutnya (setelah Feb 2027) | `TOKO_IMLEK_TANGGAL` di `.env` |
+
+## 7. Struktur file penting
+
+```
+resources/
+├── scss/
+│   ├── _variables.scss   ← warna & token Bootstrap (ganti tema di sini)
+│   ├── _theme.scss       ← semua komponen & efek kustom
+│   └── app.scss          ← import Bootstrap
+├── js/
+│   ├── app.js            ← entry: Bootstrap, katalog, memuat 3D
+│   ├── cart.js           ← keranjang (localStorage → checkout Laravel)
+│   ├── effects.js        ← GSAP, Lenis, tilt, countdown, preloader
+│   └── three/            ← React Three Fiber
+│       ├── objects.jsx       (Hiolo, Hio, Asap, Lentera)
+│       ├── HeroScene.jsx     (scene beranda)
+│       ├── LanternScene.jsx  (scene Imlek)
+│       └── mount.jsx         (memasang React ke <div data-three="…">)
+└── views/
+    ├── layouts/app.blade.php, layouts/admin.blade.php
+    ├── home.blade.php, products/, checkout/, orders/, auth/, admin/
+    └── partials/ (header, footer, cart, product-card, page-hero, …)
+config/toko.php            ← identitas toko
+```
+
+**Cara kerja React di Laravel:** halaman tetap Blade biasa. Di Blade cukup taruh
+`<div data-three="hero"></div>`; `mount.jsx` akan memasang komponen React 3D ke div itu
+("React island"). Jadi syarat tugas **Laravel + Bootstrap** tetap terpenuhi.
+
+## 8. Menjalankan tes
+
+```bash
+php artisan test
+```
+
+72 tes fitur (checkout, stok, admin, laporan, akun pembeli) dari repo asal tetap lulus.
+
+## 9. Masalah umum
+
+| Gejala | Solusi |
+|---|---|
+| `Vite manifest not found` | Jalankan `npm run dev` (atau `npm run build`). |
+| Halaman polos tanpa gaya | Terminal `npm run dev` belum jalan / tertutup. |
+| `Your php version does not satisfy…` | Upgrade ke PHP 8.4, atau jalankan `composer update`. |
+| 3D tidak muncul | Browser/laptop tanpa WebGL → otomatis memakai gambar cadangan. Coba Chrome/Edge terbaru & aktifkan *hardware acceleration*. |
+| 3D patah-patah | Normal di laptop tanpa GPU; kualitas otomatis diturunkan. |
+| `could not find driver (sqlite)` | Aktifkan `extension=pdo_sqlite` & `sqlite3` di `php.ini`, atau pakai MySQL. |
+
+---
+
+Catatan: transaksi bersifat **demo** (tanpa pembayaran). Font: Cinzel & Inter (SIL OFL), Noto Serif SC (Google Fonts).

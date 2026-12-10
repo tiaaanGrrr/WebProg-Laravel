@@ -1,33 +1,53 @@
 @extends('layouts.app')
-@section('title', 'Checkout | Cahaya Sembahyang')
+@section('title', 'Checkout | '.config('toko.nama'))
 @section('content')
-<section class="site-container catalog-page admin-page">
-    <div class="section-heading"><p class="eyebrow">Lengkapi Pesanan</p><h1>Checkout</h1><p>Isi data penerima dan periksa kembali produk pilihan Anda.</p></div>
+@include('partials.page-hero', ['eyebrow' => 'Lengkapi Pesanan', 'title' => 'Checkout', 'subtitle' => 'Isi data penerima dan periksa kembali produk pilihan Anda.', 'cjk' => '吉'])
+
+<section class="container-xl py-5">
     @include('admin.messages')
-    <div class="checkout-grid">
-        <form class="admin-form checkout-form" action="{{ route('checkout.store') }}" method="POST" data-order-form>
-            @csrf
-            <input type="hidden" name="checkout_token" value="{{ $token }}">
-            <h2>Data Penerima</h2>
-            <label>Nama penerima<input name="customer_name" value="{{ old('customer_name', auth('customer')->user()->name) }}" autocomplete="name" maxlength="255" required></label>
-            <label>Nomor HP<input name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel" minlength="8" maxlength="25" required></label>
-            <label>Alamat lengkap<textarea name="address" rows="4" autocomplete="street-address" minlength="10" maxlength="2000" required>{{ old('address') }}</textarea></label>
-            <label>Catatan (opsional)<textarea name="notes" rows="2" maxlength="1000">{{ old('notes') }}</textarea></label>
-            <p class="stock-note">Simulasi tugas kuliah. Pesanan disimpan tanpa pembayaran dan pengiriman.</p>
-            <button class="site-button site-button--full" type="submit">KONFIRMASI PESANAN DEMO</button>
-            <a href="{{ route('products.index') }}">Kembali ke katalog untuk mengubah keranjang</a>
-        </form>
-        <aside class="order-summary" aria-labelledby="summary-title">
-            <h2 id="summary-title">Ringkasan Pesanan</h2>
-            @foreach($lines as $line)
-                <article class="order-line">
-                    <img src="{{ $line['product']->image_url }}" alt="" width="64" height="64">
-                    <div><h3>{{ $line['product']->name }}</h3><p>{{ $line['quantity'] }} × Rp {{ number_format($line['product']->price, 0, ',', '.') }}</p><strong>Rp {{ number_format($line['product']->price * $line['quantity'], 0, ',', '.') }}</strong></div>
-                </article>
-            @endforeach
-            <p class="cart-subtotal"><span>Total produk</span><strong>Rp {{ number_format($total, 0, ',', '.') }}</strong></p>
-            <p class="stock-note">Harga terbaru sesuai katalog toko.</p>
-        </aside>
+    <div class="row g-4">
+        <div class="col-lg-7" data-reveal="left">
+            <form class="surface" action="{{ route('checkout.store') }}" method="POST" data-order-form>
+                @csrf
+                <input type="hidden" name="checkout_token" value="{{ $token }}">
+                <h2 class="h5 mb-4"><i class="bi bi-person-vcard me-2 text-gold"></i>Data Penerima</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="customer_name">Nama penerima</label>
+                        <input class="form-control" id="customer_name" name="customer_name" value="{{ old('customer_name', auth('customer')->user()->name) }}" autocomplete="name" maxlength="255" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="phone">Nomor HP</label>
+                        <input class="form-control" id="phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel" minlength="8" maxlength="25" required placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="address">Alamat lengkap</label>
+                        <textarea class="form-control" id="address" name="address" rows="4" autocomplete="street-address" minlength="10" maxlength="2000" required>{{ old('address') }}</textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="notes">Catatan (opsional)</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="2" maxlength="1000">{{ old('notes') }}</textarea>
+                    </div>
+                </div>
+                <div class="alert alert-warning border-0 rounded-4 small mt-4"><i class="bi bi-info-circle me-1"></i>Simulasi tugas kuliah. Pesanan disimpan tanpa pembayaran dan pengiriman.</div>
+                <button class="btn btn-primary btn-lg w-100 btn-shine" type="submit">KONFIRMASI PESANAN DEMO</button>
+                <a class="d-inline-block mt-3 small" href="{{ route('products.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke katalog untuk mengubah keranjang</a>
+            </form>
+        </div>
+        <div class="col-lg-5" data-reveal="right">
+            <aside class="surface position-sticky" style="top: 110px" aria-labelledby="summary-title">
+                <h2 id="summary-title" class="h5 mb-3"><i class="bi bi-receipt me-2 text-gold"></i>Ringkasan Pesanan</h2>
+                @foreach($lines as $line)
+                    <article class="order-line">
+                        <img src="{{ $line['product']->image_url }}" alt="" width="60" height="60">
+                        <div class="flex-grow-1 min-w-0"><h3 class="text-truncate">{{ $line['product']->name }}</h3><p>{{ $line['quantity'] }} × Rp {{ number_format($line['product']->price, 0, ',', '.') }}</p></div>
+                        <strong class="small">Rp {{ number_format($line['product']->price * $line['quantity'], 0, ',', '.') }}</strong>
+                    </article>
+                @endforeach
+                <div class="order-total"><span>Total produk</span><strong>Rp {{ number_format($total, 0, ',', '.') }}</strong></div>
+                <p class="stock-note mt-2">Harga terbaru sesuai katalog toko.</p>
+            </aside>
+        </div>
     </div>
 </section>
 @endsection

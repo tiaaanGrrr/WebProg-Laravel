@@ -1,15 +1,21 @@
 @extends('layouts.app')
-@section('title', 'Masuk Pembeli | Cahaya Sembahyang')
+@section('title', 'Masuk Pembeli | '.config('toko.nama'))
 @section('content')
-<section class="site-container catalog-page admin-page">
-    <div class="section-heading"><p class="eyebrow">Akun Pembeli</p><h1>Masuk</h1><p>Masuk untuk checkout dan melihat riwayat pesanan Anda.</p></div>
-    <form class="admin-form admin-form--login" action="{{ route('customer.login.store') }}" method="POST">
-        @csrf @include('admin.messages')
-        <label>Email<input name="email" type="email" value="{{ old('email') }}" required maxlength="255" autocomplete="username" autofocus></label>
-        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-        <button class="site-button" type="submit">MASUK</button>
-        <p>Belum punya akun? <a class="account-link" href="{{ route('customer.register') }}">Daftar sekarang</a></p>
-        <a href="{{ route('products.index') }}">Kembali ke koleksi</a>
+@component('partials.auth-card', ['eyebrow' => 'Akun Pembeli', 'title' => 'Masuk', 'subtitle' => 'Masuk untuk checkout dan melihat riwayat pesanan Anda.'])
+    <form action="{{ route('customer.login.store') }}" method="POST" class="d-grid gap-3">
+        @csrf
+        @include('admin.messages')
+        <div class="form-floating">
+            <input class="form-control" id="email" name="email" type="email" value="{{ old('email') }}" required maxlength="255" autocomplete="username" autofocus placeholder="nama@email.com">
+            <label for="email">Email</label>
+        </div>
+        <div class="form-floating">
+            <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password" placeholder="Password">
+            <label for="password">Password</label>
+        </div>
+        <button class="btn btn-primary btn-lg btn-shine" type="submit">Masuk</button>
+        <p class="small mb-0">Belum punya akun? <a href="{{ route('customer.register') }}">Daftar sekarang</a></p>
+        <a class="small" href="{{ route('products.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke koleksi</a>
     </form>
-</section>
+@endcomponent
 @endsection

@@ -1,16 +1,18 @@
-<div class="order-summary">
-    <p class="print-only">Cahaya Sembahyang - Ringkasan pesanan demo, tanpa pembayaran atau pengiriman.</p>
-    <h2>Rincian Pesanan</h2>
-    <dl class="order-recipient">
-        <dt>Nama penerima</dt><dd>{{ $order->customer_name }}</dd>
-        <dt>Nomor HP</dt><dd>{{ $order->phone }}</dd>
-        <dt>Alamat</dt><dd class="order-text">{{ $order->address }}</dd>
-        @if($order->notes)<dt>Catatan</dt><dd class="order-text">{{ $order->notes }}</dd>@endif
-        <dt>Tanggal</dt><dd>{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</dd>
-        <dt>Status</dt><dd><span class="order-status order-status--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span></dd>
+<div class="surface">
+    <p class="print-only">{{ config('toko.nama') }} — Ringkasan pesanan demo, tanpa pembayaran atau pengiriman.</p>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Rincian Pesanan</h2>
+        <span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
+    </div>
+    <dl class="row small mb-3">
+        <dt class="col-sm-4 text-muted-warm fw-normal">Nama penerima</dt><dd class="col-sm-8 fw-semibold">{{ $order->customer_name }}</dd>
+        <dt class="col-sm-4 text-muted-warm fw-normal">Nomor HP</dt><dd class="col-sm-8">{{ $order->phone }}</dd>
+        <dt class="col-sm-4 text-muted-warm fw-normal">Alamat</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $order->address }}</dd>
+        @if($order->notes)<dt class="col-sm-4 text-muted-warm fw-normal">Catatan</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $order->notes }}</dd>@endif
+        <dt class="col-sm-4 text-muted-warm fw-normal">Tanggal</dt><dd class="col-sm-8">{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</dd>
     </dl>
     @foreach($order->items as $item)
-        <div class="order-line"><div><h3>{{ $item->product_name }}</h3><p>{{ $item->quantity }} × Rp {{ number_format($item->unit_price, 0, ',', '.') }}</p></div><strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong></div>
+        <div class="order-line"><div class="flex-grow-1"><h3>{{ $item->product_name }}</h3><p>{{ $item->quantity }} × Rp {{ number_format($item->unit_price, 0, ',', '.') }}</p></div><strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong></div>
     @endforeach
-    <p class="cart-subtotal"><span>Total produk</span><strong>Rp {{ number_format($order->total, 0, ',', '.') }}</strong></p>
+    <div class="order-total"><span>Total produk</span><strong>Rp {{ number_format($order->total, 0, ',', '.') }}</strong></div>
 </div>
