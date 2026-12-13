@@ -37,7 +37,18 @@ class Product extends Model
      */
     public function scopeWithSoldCount(Builder $query): Builder
     {
-        return $query->withSum(['orderItems as sold_count' => fn (Builder $items): Builder => $items->whereHas('order', fn (Builder $order): Builder => $order->where('status', '!=', 'dibatalkan'))], 'quantity');
+        // COALESCE → produk yang belum pernah terjual bernilai 0 (bukan NULL).
+        // Penting di PostgreSQL: NULL diurutkan paling atas pada ORDER BY ... DESC.
+        $sold = OrderItem::query()
+            ->selectRaw('COALESCE(SUM(order_items.quantity), 0)')
+            ->whereColumn('order_items.product_id', 'products.id')
+            ->whereHas('order', fn (Builder $order): Builder => $order->where('status', '!=', 'dibatalkan'));
+
+        if ($query->getQuery()->columns === null) {
+            $query->select('products.*');
+        }
+
+        return $query->selectSub($sold, 'sold_count');
     }
 
     /** Urutkan dari yang paling banyak terjual. */
