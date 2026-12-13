@@ -66,4 +66,6 @@ ENV PORT=80 \
 
 USER www-data
 
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+# Jalankan migrasi database otomatis setiap server menyala (aman diulang: hanya migrasi yang belum jalan).
+# Kalau migrasi gagal, server tetap dinyalakan supaya web tidak mati total.
+CMD ["sh", "-c", "php artisan migrate --force --no-interaction || echo 'Peringatan: migrasi otomatis gagal, server tetap dijalankan.'; exec frankenphp run --config /etc/frankenphp/Caddyfile"]
