@@ -14,7 +14,7 @@ class Order extends Model
     /** @use HasFactory<OrderFactory> */
     use HasFactory;
 
-    protected $fillable = ['reference', 'checkout_token', 'customer_name', 'phone', 'address', 'notes', 'total', 'user_id'];
+    protected $fillable = ['reference', 'checkout_token', 'customer_name', 'phone', 'address', 'notes', 'total', 'discount', 'package_name', 'user_id'];
 
     public const STATUS_LABELS = [
         'baru' => 'Baru',
@@ -82,6 +82,12 @@ class Order extends Model
     public function courierLabel(): ?string
     {
         return $this->courier ? (self::COURIERS[$this->courier]['label'] ?? $this->courier) : null;
+    }
+
+    /** Total harga produk sebelum potongan paket custom. */
+    public function subtotal(): int
+    {
+        return (int) $this->total + (int) $this->discount;
     }
 
     public function courierEta(): ?string

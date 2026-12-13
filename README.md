@@ -111,6 +111,19 @@ berubah sendiri menjadi **Pembayaran Berhasil** begitu pesanan lunas. Ada dua ca
 - `php artisan migrate:fresh --seed` juga membuat akun **pembeli@toko.test / password** dengan pesanan contoh
   di semua tahap (hanya jika database belum punya pesanan).
 
+### Inovasi: Paket Custom & Simulasi Altar 3D
+
+- **Buat Paket Custom** (`/paket-custom`, menu **Paket → Buat Paket Custom**): pembeli memilih produk per kebutuhan
+  (meja altar, hiolo, hio, lilin, tempat persembahan, kertas, minyak). Total dihitung otomatis, ada rekomendasi
+  perlengkapan yang belum dipilih (produk terlaris di kebutuhan itu), lalu pembeli memilih:
+  **Beli sebagai Paket** (diskon 5% / 8% / 12% untuk 3 / 4 / 5+ kebutuhan berbeda) atau **Masukkan ke Keranjang** (harga satuan).
+  Diskon dihitung ulang di server saat checkout dan tercatat di pesanan (kolom `discount` & `package_name`).
+  Aturan diskon & kelompok kebutuhan bisa diubah di `config/toko.php`.
+- **Simulasi Altar 3D** (`/simulasi-altar`, menu **Paket → Simulasi Altar 3D**): pilih meja altar, hiolo, hio, lilin,
+  dan tempat persembahan, lalu lihat penataannya dalam 3D (bisa diputar, di-zoom, dan diunduh sebagai gambar).
+  Tombol **Jadikan Paket Custom** membawa pilihan ke halaman Paket Custom.
+- Produk meja altar & perlengkapan persembahan ditambahkan otomatis oleh migrasi (`database/data/altar_products.php`).
+
 ## 5. (Opsional) Pakai MySQL / XAMPP
 
 Ubah `.env`:

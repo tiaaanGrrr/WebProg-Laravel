@@ -1,7 +1,11 @@
 @php
     $menu = [
         ['label' => 'Beranda', 'url' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Paket', 'url' => route('products.index', ['category' => 'paket']), 'active' => request('category') === 'paket'],
+        ['label' => 'Paket', 'url' => route('products.index', ['category' => 'paket']), 'active' => request('category') === 'paket' || request()->routeIs('custom-package.*', 'altar.show'), 'children' => [
+            ['label' => 'Paket Siap Beli', 'icon' => 'bi-box2-heart', 'url' => route('products.index', ['category' => 'paket'])],
+            ['label' => 'Buat Paket Custom', 'icon' => 'bi-gift', 'url' => route('custom-package.index'), 'badge' => 'Hemat'],
+            ['label' => 'Simulasi Altar 3D', 'icon' => 'bi-badge-3d', 'url' => route('altar.show'), 'badge' => 'Baru'],
+        ]],
         // Hio, Lilin, Kertas dll. cukup lewat filter kategori di halaman Semua Produk
         ['label' => 'Semua Produk', 'url' => route('products.index'), 'active' => request()->routeIs('products.*') && request('category') !== 'paket'],
         ['label' => 'Lacak Paket', 'url' => route('tracking.show'), 'active' => request()->routeIs('tracking.show')],
@@ -69,7 +73,18 @@
             <div class="collapse navbar-collapse" id="main-menu">
                 <ul class="navbar-nav me-auto mb-3 mb-xl-0">
                     @foreach($menu as $item)
-                        <li class="nav-item"><a class="nav-link {{ $item['active'] ? 'active' : '' }}" href="{{ $item['url'] }}" @if($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+                        @isset($item['children'])
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {{ $item['active'] ? 'active' : '' }}" href="{{ $item['url'] }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $item['label'] }}</a>
+                                <ul class="dropdown-menu shadow border-0 rounded-4 p-2">
+                                    @foreach($item['children'] as $child)
+                                        <li><a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="{{ $child['url'] }}"><i class="bi {{ $child['icon'] }} text-gold"></i>{{ $child['label'] }}@isset($child['badge'])<span class="badge rounded-pill text-bg-danger ms-auto">{{ $child['badge'] }}</span>@endisset</a></li>
+                                    @endforeach
+                                </ul>
+                            </li>
+                        @else
+                            <li class="nav-item"><a class="nav-link {{ $item['active'] ? 'active' : '' }}" href="{{ $item['url'] }}" @if($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+                        @endisset
                     @endforeach
                 </ul>
                 <form class="search-pill position-relative me-xl-3 mb-3 mb-xl-0" action="{{ route('products.index') }}" method="get" role="search">

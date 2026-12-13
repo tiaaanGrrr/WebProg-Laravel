@@ -11,6 +11,8 @@ import { initCart, notify } from './cart.js';
 import { initEffects } from './effects.js';
 import { initPayment } from './payment.js';
 import { initOrders } from './orders.js';
+import { initCustomPackage } from './package.js';
+import { initAltar } from './altar.js';
 
 window.bootstrap = bootstrap;
 
@@ -184,6 +186,8 @@ function boot() {
     catalog();
     initPayment();
     initOrders();
+    initCustomPackage();
+    initAltar();
     initThree();
     initEffects();
 }

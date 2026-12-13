@@ -34,5 +34,8 @@ class ProductSeeder extends Seeder
                 'image' => 'images/cahaya/'.$image,
             ]);
         }
+
+        // Produk meja altar & perlengkapan persembahan (untuk Simulasi Altar dan Paket Custom)
+        $this->call(AltarProductSeeder::class);
     }
 }

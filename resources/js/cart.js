@@ -119,7 +119,7 @@ function renderCart() {
     });
 }
 
-function openCart() {
+export function openCart() {
     const panel = document.getElementById('cart-panel');
     if (!panel) return;
     renderCart();
@@ -176,6 +176,31 @@ function addToCart(button) {
     flyToCart(button);
     notify(storageAvailable ? `${card.dataset.productName} masuk keranjang.` : 'Produk ditambahkan, tetapi browser ini tidak menyimpan keranjang.');
     if (button.hasAttribute('data-buy-now')) setTimeout(openCart, 450);
+}
+
+/**
+ * Tambah banyak produk sekaligus (dipakai Paket Custom & Simulasi Altar).
+ * items: [{ productId, name, price, image, quantity, stock }]
+ */
+export function addItemsToCart(items) {
+    let added = 0;
+    items.forEach((entry) => {
+        const id = `database-${entry.productId}`;
+        const maxQuantity = Math.min(99, Math.floor(entry.stock ?? 99));
+        const existing = cart.find((item) => item.id === id);
+        const room = maxQuantity - (existing?.quantity ?? 0);
+        const quantity = Math.min(entry.quantity, room);
+        if (quantity < 1) return;
+        if (existing) {
+            Object.assign(existing, { maxQuantity, price: entry.price, name: entry.name, image: imageUrl(entry.image) });
+            existing.quantity += quantity;
+        } else {
+            cart.push({ id, name: entry.name, price: entry.price, image: imageUrl(entry.image), quantity, maxQuantity });
+        }
+        added += quantity;
+    });
+    saveCart();
+    return added;
 }
 
 export function initCart() {

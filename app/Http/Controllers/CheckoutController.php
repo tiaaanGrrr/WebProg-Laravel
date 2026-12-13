@@ -6,6 +6,7 @@ use App\Http\Requests\CheckoutCartRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Order;
 use App\Models\Product;
+use App\Support\CustomPackage;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,9 +52,14 @@ class CheckoutController extends Controller
         }
         $request->session()->put('checkout', $checkout);
 
+        $pricing = $this->pricing($lines, $checkout);
+
         return view('checkout.create', [
             'lines' => $lines,
-            'total' => $lines->sum(fn (array $line): int => $line['product']->price * $line['quantity']),
+            'subtotal' => $pricing['subtotal'],
+            'discount' => $pricing['discount'],
+            'packageName' => $pricing['package_name'],
+            'total' => $pricing['total'],
             'token' => $checkout['token'],
         ]);
     }
@@ -76,12 +82,15 @@ class CheckoutController extends Controller
                         throw ValidationException::withMessages(['checkout' => 'Harga produk berubah. Muat ulang halaman checkout untuk melihat harga terbaru.']);
                     }
                 }
+                $pricing = $this->pricing($lines, $checkout);
                 $order = Order::create([
                     ...$request->safe()->only(['customer_name', 'phone', 'address', 'notes']),
                     'reference' => 'CS-'.strtoupper(Str::random(10)),
                     'checkout_token' => $checkout['token'],
                     'user_id' => $request->user('customer')->id,
-                    'total' => $lines->sum(fn (array $line): int => $line['product']->price * $line['quantity']),
+                    'total' => $pricing['total'],
+                    'discount' => $pricing['discount'],
+                    'package_name' => $pricing['package_name'],
                 ]);
                 foreach ($lines as $line) {
                     $product = $line['product'];
@@ -117,6 +126,28 @@ class CheckoutController extends Controller
         abort_unless((int) $order->user_id === (int) $request->user('customer')->id, 404);
 
         return view('checkout.success', ['order' => $order->load('items')]);
+    }
+
+    /**
+     * Hitung total. Untuk checkout dari Paket Custom, diskon dihitung ulang di server
+     * dari aturan config/toko.php (bukan dari angka yang dikirim browser).
+     *
+     * @return array{subtotal: int, discount: int, total: int, package_name: ?string}
+     */
+    private function pricing(Collection $lines, array $checkout): array
+    {
+        $subtotal = (int) $lines->sum(fn (array $line): int => $line['product']->price * $line['quantity']);
+        if (empty($checkout['package'])) {
+            return ['subtotal' => $subtotal, 'discount' => 0, 'total' => $subtotal, 'package_name' => null];
+        }
+        $package = CustomPackage::summarize($lines);
+
+        return [
+            'subtotal' => $package['subtotal'],
+            'discount' => $package['discount'],
+            'total' => $package['total'],
+            'package_name' => $package['percent'] > 0 ? 'Paket Custom ('.count($package['needs']).' kebutuhan, hemat '.$package['percent'].'%)' : null,
+        ];
     }
 
     private function resolveItems(array $items, bool $lock = false): Collection

@@ -97,7 +97,7 @@ export function incenseTips(baseY = 0.9) {
     return INCENSE.map(({ x, z, tilt, len }) => new THREE.Vector3(x - Math.sin(tilt) * len, baseY + Math.cos(tilt) * len, z));
 }
 
-export function Incense({ baseY = 0.9 }) {
+export function Incense({ baseY = 0.9, stickColor = '#6b4430' }) {
     const embers = useRef([]);
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
@@ -117,7 +117,7 @@ export function Incense({ baseY = 0.9 }) {
             {/* badan dupa */}
             <mesh position={[0, 0.7 + (len - 0.7) / 2, 0]}>
                 <cylinderGeometry args={[0.03, 0.03, len - 0.7, 10]} />
-                <meshStandardMaterial color="#6b4430" roughness={0.9} />
+                <meshStandardMaterial color={stickColor} roughness={0.9} />
             </mesh>
             {/* bara */}
             <mesh ref={(m) => (embers.current[i] = m)} position={[0, len, 0]}>

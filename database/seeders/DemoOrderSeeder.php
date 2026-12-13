@@ -26,7 +26,8 @@ class DemoOrderSeeder extends Seeder
         }
 
         $buyer = User::firstOrCreate(['email' => 'pembeli@toko.test'], ['name' => 'Pembeli Demo', 'password' => 'password']);
-        $products = Product::orderBy('id')->get();
+        // Pesanan contoh memakai produk katalog utama (bukan meja altar / perlengkapan persembahan)
+        $products = Product::whereNotIn('category', ['Meja Altar', 'Perlengkapan Persembahan'])->orderBy('id')->get();
         if ($products->isEmpty()) {
             return;
         }

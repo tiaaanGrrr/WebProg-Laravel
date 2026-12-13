@@ -180,6 +180,24 @@
                 <p class="text-center text-muted-warm">Paket sedang diperbarui. Silakan lihat koleksi lainnya.</p>
             @endforelse
         </div>
+
+        {{-- Inovasi: rakit paket sendiri & simulasi altar 3D --}}
+        <div class="row g-4 mt-1">
+            <div class="col-md-6" data-reveal="left">
+                <a class="feature-cta" href="{{ route('custom-package.index') }}">
+                    <span class="feature-cta__icon"><i class="bi bi-gift"></i></span>
+                    <span><strong>Buat Paket Custom</strong><small>Pilih perlengkapan sendiri, total otomatis, hemat hingga {{ max(\App\Support\CustomPackage::tiers()) }}%.</small></span>
+                    <i class="bi bi-arrow-right ms-auto"></i>
+                </a>
+            </div>
+            <div class="col-md-6" data-reveal="right">
+                <a class="feature-cta feature-cta--dark" href="{{ route('altar.show') }}">
+                    <span class="feature-cta__icon"><i class="bi bi-badge-3d"></i></span>
+                    <span><strong>Simulasi Altar 3D</strong><small>Lihat gambaran penataan altar sebelum membeli.</small></span>
+                    <i class="bi bi-arrow-right ms-auto"></i>
+                </a>
+            </div>
+        </div>
     </div>
 </section>
 

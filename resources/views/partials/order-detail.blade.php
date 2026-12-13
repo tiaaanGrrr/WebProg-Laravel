@@ -18,5 +18,9 @@
     @foreach($order->items as $item)
         <div class="order-line"><div class="flex-grow-1"><h3>{{ $item->product_name }}</h3><p>{{ $item->quantity }} × Rp {{ number_format($item->unit_price, 0, ',', '.') }}</p></div><strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong></div>
     @endforeach
-    <div class="order-total"><span>Total produk</span><strong>Rp {{ number_format($order->total, 0, ',', '.') }}</strong></div>
+    @if($order->discount > 0)
+        <div class="d-flex justify-content-between small mt-3"><span>Subtotal</span><span>Rp {{ number_format($order->subtotal(), 0, ',', '.') }}</span></div>
+        <div class="d-flex justify-content-between small text-success fw-semibold mt-1"><span><i class="bi bi-gift me-1"></i>{{ $order->package_name ?? 'Diskon paket' }}</span><span>−Rp {{ number_format($order->discount, 0, ',', '.') }}</span></div>
+    @endif
+    <div class="order-total"><span>{{ $order->discount > 0 ? 'Total bayar' : 'Total produk' }}</span><strong>Rp {{ number_format($order->total, 0, ',', '.') }}</strong></div>
 </div>

@@ -8,8 +8,9 @@ import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import HeroScene from './HeroScene.jsx';
 import LanternScene from './LanternScene.jsx';
+import AltarScene from './AltarScene.jsx';
 
-const scenes = { hero: HeroScene, lantern: LanternScene };
+const scenes = { hero: HeroScene, lantern: LanternScene, altar: AltarScene };
 
 function Island({ name, element }) {
     const Scene = scenes[name];
