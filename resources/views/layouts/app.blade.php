@@ -31,6 +31,7 @@
     @include('partials.header')
 
     <main id="main-content" class="main-offset">
+        @hasSection('print_title') @include('partials.print-head') @endif
         @yield('content')
     </main>
 

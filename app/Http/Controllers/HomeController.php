@@ -13,7 +13,8 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('home', [
-            'products' => Product::where('category', '!=', 'Paket')->where('stock', '>', 0)->latest('id')->limit(4)->get(),
+            // Produk terlaris = paling banyak terjual dari pesanan yang tidak dibatalkan
+            'products' => Product::where('category', '!=', 'Paket')->where('stock', '>', 0)->bestSelling()->limit(4)->get(),
             'bundles' => Product::where('category', 'Paket')->where('stock', '>', 0)->oldest('id')->limit(2)->get(),
         ]);
     }

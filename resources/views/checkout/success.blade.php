@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('print_title', 'Ringkasan Pesanan')
 @section('title', 'Pesanan Tersimpan | '.config('toko.nama'))
 @section('content')
 @include('partials.page-hero', ['eyebrow' => 'Terima Kasih', 'title' => $order->paid_at ? 'Pembayaran Berhasil' : 'Pesanan Berhasil Disimpan', 'subtitle' => 'Nomor pesanan: <strong class="text-gold-light">'.e($order->reference).'</strong><br>Ini pesanan demo untuk tugas kuliah, tanpa uang asli atau pengiriman.', 'cjk' => '喜'])

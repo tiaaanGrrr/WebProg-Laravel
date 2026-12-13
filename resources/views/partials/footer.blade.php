@@ -62,6 +62,7 @@
                     <li><button class="footer-text-button" type="button" data-demo-message="Halaman syarat & ketentuan belum dibuat.">Syarat &amp; Ketentuan</button></li>
                     <li><button class="footer-text-button" type="button" data-demo-message="Halaman kebijakan privasi belum dibuat.">Kebijakan Privasi</button></li>
                     <li><a href="{{ route('orders.index') }}">Pesanan Saya</a></li>
+                    <li><a href="{{ route('tracking.show') }}">Lacak Paket</a></li>
                     <li><a href="{{ route('login') }}">Admin</a></li>
                 </ul>
             </div>

@@ -29,6 +29,7 @@
                 <label class="visually-hidden" for="catalog-sort">Urutkan</label>
                 <select class="form-select rounded-pill" id="catalog-sort" data-catalog-sort>
                     <option value="terbaru">Terbaru</option>
+                    <option value="terlaris">Terlaris</option>
                     <option value="termurah">Harga terendah</option>
                     <option value="termahal">Harga tertinggi</option>
                 </select>
@@ -42,7 +43,7 @@
         <div class="row g-3 g-lg-4" data-catalog-grid>
             @foreach($products as $product)
                 <div class="col-6 col-md-4 col-xl-3" data-catalog-item data-order="{{ $loop->index }}" data-reveal="up" data-delay="{{ ($loop->index % 4) * 0.08 }}">
-                    @include('partials.product-card', ['product' => $product])
+                    @include('partials.product-card', ['product' => $product, 'rank' => $ranks[$product->id] ?? null])
                 </div>
             @endforeach
         </div>

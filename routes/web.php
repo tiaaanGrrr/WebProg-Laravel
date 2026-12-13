@@ -11,6 +11,7 @@ use App\Http\Controllers\CustomerRegistrationController;
 use App\Http\Controllers\CustomerSessionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\ProductController;
 use App\Models\ProductImage;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product}', [ProductController::class, 'show'])->whereNumber('product')->name('products.show');
+Route::get('/lacak', TrackingController::class)->middleware('throttle:30,1')->name('tracking.show');
 Route::post('/checkout/preview', [CheckoutController::class, 'preview'])->name('checkout.preview');
 Route::get('/login', [CustomerSessionController::class, 'create'])->name('customer.login');
 Route::post('/login', [CustomerSessionController::class, 'store'])->middleware('throttle:5,1')->name('customer.login.store');
@@ -71,5 +73,8 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+        Route::post('/orders/{order}/ship', [AdminOrderController::class, 'ship'])->name('orders.ship');
+        Route::post('/orders/{order}/tracking', [AdminOrderController::class, 'track'])->name('orders.track');
+        Route::post('/orders/{order}/tracking/advance', [AdminOrderController::class, 'advance'])->name('orders.advance');
     });
 });

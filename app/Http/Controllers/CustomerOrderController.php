@@ -14,7 +14,7 @@ class CustomerOrderController extends Controller
 
         return view('orders.index', [
             'orders' => $request->user('customer')->orders()
-                ->withCount('items')->latest('id')->paginate(10),
+                ->withCount('items')->with('shipmentEvents')->latest('id')->paginate(10),
         ]);
     }
 
@@ -22,6 +22,6 @@ class CustomerOrderController extends Controller
     {
         abort_unless((int) $order->user_id === (int) $request->user('customer')->id, 404);
 
-        return view('orders.show', ['order' => $order->load('items')]);
+        return view('orders.show', ['order' => $order->load('items', 'shipmentEvents')]);
     }
 }

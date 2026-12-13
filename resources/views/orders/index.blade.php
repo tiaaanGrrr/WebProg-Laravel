@@ -15,10 +15,10 @@
                 </div>
                 <div class="text-md-end">
                     @include('partials.payment-badge')
-                    <span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
+                    <span class="status-badge status-badge--{{ $order->status }}">{{ $order->status === 'diproses' && $order->tracking_number ? $order->journeyLabel() : \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
                     <p class="price mt-1">Rp {{ number_format($order->total, 0, ',', '.') }}</p>
                 </div>
-                <a class="btn btn-outline-primary btn-sm" href="{{ route('orders.show', $order->reference) }}">Lihat Detail</a>
+                <a class="btn btn-outline-primary btn-sm" href="{{ route('orders.show', $order->reference) }}">{{ $order->tracking_number ? 'Lacak' : 'Lihat Detail' }}</a>
             </article>
         @empty
             <div class="surface text-center py-5">

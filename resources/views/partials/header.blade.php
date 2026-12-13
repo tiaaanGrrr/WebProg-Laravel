@@ -4,6 +4,7 @@
         ['label' => 'Paket', 'url' => route('products.index', ['category' => 'paket']), 'active' => request('category') === 'paket'],
         // Hio, Lilin, Kertas dll. cukup lewat filter kategori di halaman Semua Produk
         ['label' => 'Semua Produk', 'url' => route('products.index'), 'active' => request()->routeIs('products.*') && request('category') !== 'paket'],
+        ['label' => 'Lacak Paket', 'url' => route('tracking.show'), 'active' => request()->routeIs('tracking.show')],
         ['label' => 'Tentang', 'url' => route('home').'#tentang-kami', 'active' => false],
     ];
     $announcements = [

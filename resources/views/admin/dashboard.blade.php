@@ -20,6 +20,36 @@
     </div>
 </section>
 
+<div class="row g-4 mb-4">
+    <div class="col-xl-5">
+        <section class="surface h-100" aria-labelledby="fulfilment-title">
+            <h2 id="fulfilment-title" class="h6 font-display text-uppercase mb-3">Perlu Ditindaklanjuti</h2>
+            <div class="d-grid gap-2">
+                <a class="todo-row" href="{{ route('admin.orders.index', ['status' => 'baru']) }}"><span><i class="bi bi-hourglass-split"></i>Menunggu pembayaran</span><strong>{{ $awaitingPayment }}</strong></a>
+                <a class="todo-row" href="{{ route('admin.orders.index', ['status' => 'diproses']) }}"><span><i class="bi bi-box-seam"></i>Lunas, siap dikirim</span><strong>{{ $readyToShip }}</strong></a>
+                <a class="todo-row" href="{{ route('admin.orders.index', ['status' => 'diproses']) }}"><span><i class="bi bi-truck"></i>Dalam pengiriman</span><strong>{{ $inTransit }}</strong></a>
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-7">
+        <section class="surface h-100" aria-labelledby="bestseller-admin-title">
+            <h2 id="bestseller-admin-title" class="h6 font-display text-uppercase mb-1">Produk Terlaris</h2>
+            <p class="stock-note">Jumlah unit terjual dari pesanan yang tidak dibatalkan.</p>
+            @php $maxSold = max(1, (int) ($bestSellers->first()->sold_count ?? 1)); @endphp
+            @forelse($bestSellers as $product)
+                <div class="bestseller-row">
+                    <span class="bestseller-row__rank">{{ $loop->iteration }}</span>
+                    <img class="thumb" src="{{ $product->image_url }}" alt="" width="40" height="40">
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex justify-content-between gap-2"><strong class="text-truncate">{{ $product->name }}</strong><span class="small fw-semibold">{{ (int) $product->sold_count }} terjual</span></div>
+                        <div class="bestseller-row__bar"><span style="width: {{ round((int) $product->sold_count / $maxSold * 100) }}%"></span></div>
+                    </div>
+                </div>
+            @empty<p class="text-muted-warm small py-3 mb-0">Belum ada penjualan. Produk terlaris muncul setelah ada pesanan.</p>@endforelse
+        </section>
+    </div>
+</div>
+
 <div class="row g-4">
     <div class="col-xl-6">
         <section class="surface h-100" aria-labelledby="latest-orders-title">

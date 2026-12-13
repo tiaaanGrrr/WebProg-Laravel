@@ -20,13 +20,14 @@
             @include('admin.navigation')
         </aside>
         <main class="admin-main" id="main-content">
+            @hasSection('print_title') @include('partials.print-head') @endif
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
                     <span class="eyebrow eyebrow--start">@yield('eyebrow', 'Pengelolaan Toko')</span>
                     <h1 class="h2 mt-2 mb-1">@yield('heading')</h1>
                     <p class="text-muted-warm mb-0 small">@yield('subheading')</p>
                 </div>
-                <div class="d-flex gap-2">@yield('actions')</div>
+                <div class="d-flex gap-2 no-print">@yield('actions')</div>
             </div>
             @yield('content')
         </main>

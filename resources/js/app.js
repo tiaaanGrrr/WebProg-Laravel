@@ -10,6 +10,7 @@ import * as bootstrap from 'bootstrap';
 import { initCart, notify } from './cart.js';
 import { initEffects } from './effects.js';
 import { initPayment } from './payment.js';
+import { initOrders } from './orders.js';
 
 window.bootstrap = bootstrap;
 
@@ -148,9 +149,11 @@ function catalog() {
     function applySort() {
         const mode = sort?.value ?? 'terbaru';
         const price = (w) => Number(w.querySelector('[data-product-card]').dataset.productPrice);
+        const sold = (w) => Number(w.querySelector('[data-product-card]').dataset.productSold ?? 0);
         const sorted = [...cards].sort((a, b) => {
             if (mode === 'termurah') return price(a) - price(b);
             if (mode === 'termahal') return price(b) - price(a);
+            if (mode === 'terlaris') return sold(b) - sold(a) || Number(a.dataset.order) - Number(b.dataset.order);
             return Number(a.dataset.order) - Number(b.dataset.order);
         });
         sorted.forEach((w) => grid.append(w));
@@ -158,7 +161,16 @@ function catalog() {
 
     chips.forEach((chip) => chip.addEventListener('click', () => { category = chip.dataset.filterCategory; apply(); }));
     search?.addEventListener('input', () => { query = search.value.trim(); apply(); });
-    sort?.addEventListener('change', applySort);
+    sort?.addEventListener('change', () => {
+        applySort();
+        const url = new URL(window.location.href);
+        sort.value !== 'terbaru' ? url.searchParams.set('sort', sort.value) : url.searchParams.delete('sort');
+        history.replaceState({}, '', url);
+    });
+    if (sort && params.get('sort') && [...sort.options].some((o) => o.value === params.get('sort'))) {
+        sort.value = params.get('sort');
+        applySort();
+    }
     root.querySelector('[data-reset-filters]')?.addEventListener('click', () => {
         query = ''; category = ''; if (search) search.value = '';
         apply();
@@ -171,6 +183,7 @@ function boot() {
     misc();
     catalog();
     initPayment();
+    initOrders();
     initThree();
     initEffects();
 }

@@ -24,6 +24,7 @@
             <p class="price display-6 mb-1">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
             <p class="stock-note mb-4">
                 @if($product->stock > 0)<i class="bi bi-check-circle-fill text-success me-1"></i>Stok tersedia: {{ $product->stock }}@else<i class="bi bi-x-circle-fill text-danger me-1"></i>Stok habis @endif
+                @if((int) $product->sold_count > 0)<span class="ms-2"><i class="bi bi-fire text-crimson me-1"></i>{{ (int) $product->sold_count }} terjual</span>@endif
             </p>
 
             <div class="border-top border-bottom py-4 mb-4">

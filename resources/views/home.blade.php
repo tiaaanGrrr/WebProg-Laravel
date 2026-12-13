@@ -85,14 +85,14 @@
     <div class="container-xl">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
             <div>
-                <span class="eyebrow eyebrow--start">Rekomendasi Utama</span>
+                <span class="eyebrow eyebrow--start">Paling Sering Dibeli</span>
                 <h2 id="bestsellers-title" class="display-6 mt-3 mb-0" data-split>Produk Terlaris Terfavorit</h2>
             </div>
-            <a class="btn btn-outline-primary" href="{{ route('products.index') }}" data-reveal="left">Semua Produk <i class="bi bi-arrow-right ms-1"></i></a>
+            <a class="btn btn-outline-primary" href="{{ route('products.index', ['sort' => 'terlaris']) }}" data-reveal="left">Semua Terlaris <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-3 g-lg-4" data-reveal-stagger>
             @forelse($products as $product)
-                <div class="col-6 col-lg-3">@include('partials.product-card', ['product' => $product])</div>
+                <div class="col-6 col-lg-3">@include('partials.product-card', ['product' => $product, 'rank' => (int) $product->sold_count > 0 ? $loop->iteration : null])</div>
             @empty
                 <p class="text-muted-warm">Koleksi sedang diperbarui. Silakan kunjungi kembali nanti.</p>
             @endforelse

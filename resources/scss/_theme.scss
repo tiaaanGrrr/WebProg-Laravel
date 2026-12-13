@@ -132,7 +132,8 @@ img { max-width: 100%; height: auto; }
   background: rgba($ivory, .82); backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid rgba($gold, .18);
   .nav-link {
-    font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: $body-color; position: relative; padding-inline: .9rem !important;
+    font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: $body-color; position: relative; padding-inline: .9rem !important; white-space: nowrap;
+    @include media-breakpoint-up(xl) { @media (max-width: 1599.98px) { padding-inline: .55rem !important; letter-spacing: .03em; } }
     &::after {
       content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .25rem; height: 2px;
       background: var(--cs-gold-gradient); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--cs-ease);
@@ -513,14 +514,105 @@ a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
 .thumb { width: 52px; height: 52px; object-fit: cover; border-radius: .6rem; }
 
 // ---------- Cetak ----------
-.print-only { display: none; }
+.print-only, .print-head { display: none; }
 @media print {
-  .site-header, .site-footer, .newsletter-section, .no-print, .cursor-glow, #scroll-progress, .admin-sidebar, .toast-container { display: none !important; }
-  .print-only { display: block; }
-  .page-hero { padding: 1rem 0; background: none; color: #000; h1 { color: #000; } }
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { font-size: 10.5pt; color: #1f1a17; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; }
+
+  .site-header, .site-footer, .newsletter-section, .no-print, .cursor-glow, #scroll-progress, .admin-sidebar, .toast-container, .preloader { display: none !important; }
+  .print-only { display: block !important; }
+
+  // Layout satu kolom: sidebar admin disembunyikan, jadi grid 260px | 1fr harus dimatikan
+  .admin-shell { display: block !important; min-height: 0 !important; }
+  .admin-main { padding: 0 !important; background: #fff !important; }
+  .page-hero { padding: 0 0 .75rem !important; min-height: 0 !important; background: none !important; text-align: left !important; color: #1f1a17 !important;
+    h1, p, a, span, .breadcrumb-item, .eyebrow { color: #1f1a17 !important; -webkit-text-fill-color: currentColor !important; }
+    &::before, &::after, .page-hero__cjk { display: none !important; }
+    p { margin-left: 0 !important; margin-right: 0 !important; }
+    nav { display: none !important; }
+  }
   .main-offset { padding-top: 0 !important; }
+  .container, .container-lg, .container-xl, .container-xxl { max-width: 100% !important; padding: 0 !important; }
+  .row > [class*="col-md-"], .row > [class*="col-lg-"], .row > [class*="col-xl-"] { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; }
+  .row.g-4 { --bs-gutter-y: .75rem; }
+
+  // Kartu & isi ringkasan
+  .surface { box-shadow: none !important; border: 1px solid #d9cfc4 !important; border-radius: 8px !important; padding: 1rem 1.1rem !important; break-inside: avoid; }
+  .surface.tracking { break-inside: auto; }
+  .order-line, .order-total, .tracking-steps, .tracking-log li, .tracking-event { break-inside: avoid; }
+  .order-total strong { font-size: 13pt; }
+  h1, .h1, .h2 { font-size: 18pt !important; }
+  .eyebrow { font-size: 8pt; }
+  a[href]::after { content: none !important; }
+
+  .print-head { display: flex !important; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 2px solid $crimson; padding-bottom: .5rem; margin-bottom: 1rem; }
+  .print-head strong { font-family: $font-family-display; color: $crimson; font-size: 14pt; letter-spacing: .04em; }
+  .print-head span { font-size: 8.5pt; color: #6b5f57; text-align: right; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+// ============================================================
+// Pelacakan pengiriman & produk terlaris
+// ============================================================
+.text-crimson { color: $crimson !important; }
+
+// ---------- Pelacakan ----------
+.tracking-steps {
+  list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, 1fr); position: relative;
+  @include media-breakpoint-down(md) { grid-template-columns: 1fr; gap: .4rem; }
+}
+.tracking-steps__item {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; color: $muted;
+  &::before { content: ""; position: absolute; top: 1.15rem; right: 50%; width: 100%; height: 3px; background: $border-color; z-index: 0; }
+  &:first-child::before { display: none; }
+  &.is-done { color: $crimson-deep; &::before { background: linear-gradient(90deg, $gold, $crimson); } }
+  @include media-breakpoint-down(md) {
+    flex-direction: row; text-align: left; gap: .75rem;
+    &::before { top: auto; bottom: 50%; right: auto; left: 1.1rem; width: 3px; height: 100%; transform: translateY(-50%); }
+  }
+}
+.tracking-steps__icon {
+  position: relative; z-index: 1; width: 2.35rem; height: 2.35rem; border-radius: 50%; display: grid; place-items: center; font-size: 1rem;
+  background: #fff; border: 2px solid $border-color; transition: all .3s;
+  .is-done & { background: $crimson; border-color: $crimson; color: $gold-light; }
+  .is-current & { box-shadow: 0 0 0 6px rgba($gold, .28); animation: track-pulse 2s ease-in-out infinite; }
+}
+.tracking-steps__label { font-size: .7rem; font-weight: 600; line-height: 1.2; max-width: 6.5rem; @include media-breakpoint-down(md) { max-width: none; font-size: .82rem; } }
+@keyframes track-pulse { 50% { box-shadow: 0 0 0 10px rgba($gold, .08); } }
+@media (prefers-reduced-motion: reduce) { .tracking-steps__icon { animation: none !important; } }
+
+.tracking-log { list-style: none; padding: 0; margin: 0; }
+.tracking-log__item {
+  position: relative; display: flex; gap: 1rem; padding-bottom: 1.25rem;
+  &:not(:last-child)::before { content: ""; position: absolute; left: 1rem; top: 2.1rem; bottom: 0; width: 2px; background: $border-color; }
+  &.is-latest .tracking-log__dot { background: $crimson; color: $gold-light; border-color: $crimson; }
+  &.is-latest .tracking-log__title { color: $crimson; }
+}
+.tracking-log__dot { flex-shrink: 0; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: $ivory; border: 1.5px solid $border-color; color: $muted; font-size: .9rem; }
+.tracking-log__title { font-weight: 700; font-size: .92rem; }
+.tracking-log__text { font-size: .85rem; color: $body-color; }
+.tracking-log__time { font-size: .74rem; color: $muted; }
+.tracking__resi strong { font-size: 1.05rem; letter-spacing: .04em; }
+
+// ---------- Produk terlaris ----------
+.product-card__rank {
+  position: absolute; top: .9rem; right: .9rem; padding: .35rem .65rem; border-radius: 999px; z-index: 2;
+  background: linear-gradient(120deg, $gold, $gold-light); color: $crimson-deep; font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 6px 16px -6px rgba($gold-dark, .8);
+}
+.bestseller-row { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid $border-color; &:last-child { border-bottom: 0; } .thumb { width: 40px; height: 40px; object-fit: cover; border-radius: .6rem; } }
+.bestseller-row__rank { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; background: $paper; color: $crimson; flex-shrink: 0; }
+.bestseller-row__bar { height: 6px; border-radius: 999px; background: $paper; margin-top: .35rem; overflow: hidden; span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, $gold, $crimson); } }
+.min-w-0 { min-width: 0; }
+.todo-row {
+  display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; border-radius: 1rem; border: 1px solid $border-color; color: $body-color;
+  i { color: $gold-dark; margin-right: .6rem; }
+  strong { font-family: $font-family-display; font-size: 1.3rem; color: $crimson; }
+  &:hover { border-color: rgba($gold, .7); background: $ivory; }
 }

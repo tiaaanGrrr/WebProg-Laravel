@@ -24,6 +24,10 @@ class AdminDashboardController extends Controller
             'completedValue' => (int) Order::where('status', 'selesai')->sum('total'),
             'lowStockProducts' => Product::where('stock', '<=', 5)->orderBy('stock')->orderBy('name')->limit(5)->get(),
             'latestOrders' => Order::latest('id')->limit(5)->get(),
+            'bestSellers' => Product::bestSelling()->limit(5)->get()->filter(fn (Product $p): bool => (int) $p->sold_count > 0),
+            'awaitingPayment' => Order::where('status', 'baru')->whereNull('paid_at')->count(),
+            'readyToShip' => Order::whereIn('status', ['baru', 'diproses'])->whereNotNull('paid_at')->whereNull('tracking_number')->count(),
+            'inTransit' => Order::where('status', 'diproses')->whereNotNull('tracking_number')->whereNull('delivered_at')->count(),
         ]);
     }
 }

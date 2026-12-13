@@ -99,6 +99,18 @@ berubah sendiri menjadi **Pembayaran Berhasil** begitu pesanan lunas. Ada dua ca
   di laptop lewat IP Wi-Fi laptop (lihat `ipconfig`), misalnya `http://192.168.1.10:8000`. Isi QR mengikuti alamat
   yang sedang dibuka, jadi QR dari `127.0.0.1` tidak bisa dibuka di HP.
 
+### Demo lacak paket & produk terlaris
+
+- **Lacak paket**: setelah pembeli membayar, admin ubah status ke **Diproses**, lalu di panel **Pengiriman**
+  pilih kurir → **Serahkan ke Kurir** (nomor resi dibuat otomatis). Tombol **Simulasi Update Berikutnya**
+  memajukan paket: hub sortir → kota tujuan → diantar → diterima (pesanan otomatis **Selesai**).
+  Pembeli melihat progresnya di **Pesanan Saya**, dan siapa pun bisa cek lewat menu **Lacak Paket** (`/lacak`)
+  cukup dengan nomor resi (nama & alamat penerima tidak ditampilkan).
+- **Produk terlaris**: dihitung dari jumlah unit terjual (pesanan dibatalkan tidak dihitung). Tampil sebagai badge
+  *Terlaris #1–4* di beranda, urutan **Terlaris** di katalog, dan peringkat di dashboard admin.
+- `php artisan migrate:fresh --seed` juga membuat akun **pembeli@toko.test / password** dengan pesanan contoh
+  di semua tahap (hanya jika database belum punya pesanan).
+
 ## 5. (Opsional) Pakai MySQL / XAMPP
 
 Ubah `.env`:
