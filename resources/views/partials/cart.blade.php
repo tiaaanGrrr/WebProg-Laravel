@@ -24,7 +24,7 @@
             <div data-checkout-inputs></div>
             <button class="btn btn-primary btn-shine w-100" type="submit" data-checkout-button disabled>Lanjut ke Checkout <i class="bi bi-arrow-right ms-1"></i></button>
         </form>
-        <p class="small text-muted-warm mt-2 mb-1">Pesanan demo untuk tugas kuliah, tanpa pembayaran.</p>
+        <p class="small text-muted-warm mt-2 mb-1">Pesanan demo untuk tugas kuliah, pembayaran hanya simulasi.</p>
         @guest('customer')<p class="small text-muted-warm mb-1">Masuk atau daftar sebagai pembeli untuk melanjutkan checkout. Isi keranjang tetap tersimpan.</p>@endguest
         <a class="small" href="{{ route('orders.index') }}">Lihat Pesanan Saya</a>
     </div>

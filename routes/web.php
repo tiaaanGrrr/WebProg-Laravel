@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\CustomerRegistrationController;
 use App\Http\Controllers\CustomerSessionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Models\ProductImage;
 use Illuminate\Support\Facades\Route;
@@ -28,9 +29,17 @@ Route::middleware(['auth:customer', 'can:shop'])->group(function (): void {
     Route::post('/logout', [CustomerSessionController::class, 'destroy'])->name('customer.logout');
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:20,1')->name('checkout.store');
+    Route::get('/orders/{order:reference}/payment', [PaymentController::class, 'show'])->name('payment.show');
+    Route::get('/orders/{order:reference}/payment/status', [PaymentController::class, 'status'])->name('payment.status');
     Route::get('/orders/{order:reference}/success', [CheckoutController::class, 'success'])->name('checkout.success');
     Route::get('/orders', [CustomerOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order:reference}', [CustomerOrderController::class, 'show'])->name('orders.show');
+});
+
+// Dibuka dari HP lewat QR, jadi tanpa login; hanya link bertanda tangan dari halaman pembayaran yang diterima.
+Route::middleware('signed:relative')->group(function (): void {
+    Route::get('/pay/{order:reference}', [PaymentController::class, 'wallet'])->name('payment.wallet');
+    Route::post('/pay/{order:reference}', [PaymentController::class, 'pay'])->middleware('throttle:20,1')->name('payment.pay');
 });
 
 Route::get('/uploads/products/{filename}', function (string $filename) {

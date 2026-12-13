@@ -1,8 +1,11 @@
 <div class="surface">
-    <p class="print-only">{{ config('toko.nama') }} — Ringkasan pesanan demo, tanpa pembayaran atau pengiriman.</p>
+    <p class="print-only">{{ config('toko.nama') }} — Ringkasan pesanan demo, tanpa uang asli atau pengiriman.</p>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="h5 mb-0">Rincian Pesanan</h2>
-        <span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+            @include('partials.payment-badge')
+            <span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
+        </div>
     </div>
     <dl class="row small mb-3">
         <dt class="col-sm-4 text-muted-warm fw-normal">Nama penerima</dt><dd class="col-sm-8 fw-semibold">{{ $order->customer_name }}</dd>
@@ -10,6 +13,7 @@
         <dt class="col-sm-4 text-muted-warm fw-normal">Alamat</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $order->address }}</dd>
         @if($order->notes)<dt class="col-sm-4 text-muted-warm fw-normal">Catatan</dt><dd class="col-sm-8" style="white-space: pre-wrap">{{ $order->notes }}</dd>@endif
         <dt class="col-sm-4 text-muted-warm fw-normal">Tanggal</dt><dd class="col-sm-8">{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</dd>
+        @if($order->paid_at)<dt class="col-sm-4 text-muted-warm fw-normal">Dibayar</dt><dd class="col-sm-8">{{ $order->paid_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB (simulasi)</dd>@endif
     </dl>
     @foreach($order->items as $item)
         <div class="order-line"><div class="flex-grow-1"><h3>{{ $item->product_name }}</h3><p>{{ $item->quantity }} × Rp {{ number_format($item->unit_price, 0, ',', '.') }}</p></div><strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong></div>

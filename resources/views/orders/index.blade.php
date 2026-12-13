@@ -14,6 +14,7 @@
                     <p class="small text-muted-warm mb-0">{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB · {{ $order->items_count }} jenis produk</p>
                 </div>
                 <div class="text-md-end">
+                    @include('partials.payment-badge')
                     <span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
                     <p class="price mt-1">Rp {{ number_format($order->total, 0, ',', '.') }}</p>
                 </div>

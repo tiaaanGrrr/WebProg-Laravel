@@ -39,7 +39,7 @@ class CheckoutController extends Controller
             return redirect()->route('products.index')->with('status', 'Pilih produk dan buka keranjang untuk checkout.');
         }
         if (isset($checkout['reference'])) {
-            return redirect()->route('checkout.success', $checkout['reference']);
+            return redirect()->route('payment.show', $checkout['reference']);
         }
         try {
             $lines = $this->resolveItems($checkout['items']);
@@ -109,7 +109,7 @@ class CheckoutController extends Controller
         abort_unless((int) $order->user_id === (int) $request->user('customer')->id, 404);
         $request->session()->put('checkout.reference', $order->reference);
 
-        return redirect()->route('checkout.success', $order->reference)->with('purchased_items', $checkout['items']);
+        return redirect()->route('payment.show', $order->reference)->with('purchased_items', $checkout['items']);
     }
 
     public function success(Request $request, Order $order): View

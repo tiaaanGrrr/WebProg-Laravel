@@ -29,8 +29,8 @@
                         <textarea class="form-control" id="notes" name="notes" rows="2" maxlength="1000">{{ old('notes') }}</textarea>
                     </div>
                 </div>
-                <div class="alert alert-warning border-0 rounded-4 small mt-4"><i class="bi bi-info-circle me-1"></i>Simulasi tugas kuliah. Pesanan disimpan tanpa pembayaran dan pengiriman.</div>
-                <button class="btn btn-primary btn-lg w-100 btn-shine" type="submit">KONFIRMASI PESANAN DEMO</button>
+                <div class="alert alert-warning border-0 rounded-4 small mt-4"><i class="bi bi-info-circle me-1"></i>Simulasi tugas kuliah. Pembayaran memakai QR demo tanpa uang asli, dan pesanan tidak dikirim.</div>
+                <button class="btn btn-primary btn-lg w-100 btn-shine" type="submit">LANJUT KE PEMBAYARAN</button>
                 <a class="d-inline-block mt-3 small" href="{{ route('products.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke katalog untuk mengubah keranjang</a>
             </form>
         </div>

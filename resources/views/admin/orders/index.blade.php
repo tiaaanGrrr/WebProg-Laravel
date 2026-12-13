@@ -14,7 +14,7 @@
             <tr>
                 <td class="ps-4 fw-semibold">{{ $order->reference }}</td><td>{{ $order->customer_name }}</td><td>{{ $order->items_count }} jenis</td>
                 <td>Rp {{ number_format($order->total, 0, ',', '.') }}</td>
-                <td><span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span></td>
+                <td><span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span> @include('partials.payment-badge')</td>
                 <td class="small">{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td>
                 <td class="pe-4 text-end"><a class="btn btn-outline-primary btn-sm" href="{{ route('admin.orders.show', $order) }}">Detail</a></td>
             </tr>

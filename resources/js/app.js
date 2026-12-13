@@ -9,6 +9,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import * as bootstrap from 'bootstrap';
 import { initCart, notify } from './cart.js';
 import { initEffects } from './effects.js';
+import { initPayment } from './payment.js';
 
 window.bootstrap = bootstrap;
 
@@ -57,7 +58,7 @@ function misc() {
     });
     window.addEventListener('pageshow', () => {
         const button = orderForm?.querySelector('[type="submit"]');
-        if (button) { button.disabled = false; button.textContent = 'KONFIRMASI PESANAN DEMO'; }
+        if (button) { button.disabled = false; button.textContent = 'LANJUT KE PEMBAYARAN'; }
     });
 
     // Newsletter masih demo (tidak menyimpan email)
@@ -169,6 +170,7 @@ function boot() {
     initCart();
     misc();
     catalog();
+    initPayment();
     initThree();
     initEffects();
 }

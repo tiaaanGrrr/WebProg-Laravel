@@ -36,12 +36,12 @@ class CheckoutTest extends TestCase
         $response = $this->post('/checkout', [...$this->receiver(), 'checkout_token' => $token, 'total' => 1, 'items' => []]);
 
         $order = Order::sole();
-        $response->assertRedirect(route('checkout.success', $order->reference));
+        $response->assertRedirect(route('payment.show', $order->reference));
         $this->assertDatabaseHas('orders', ['id' => $order->id, 'total' => 250000, 'customer_name' => 'Budi']);
         $this->assertDatabaseHas('order_items', ['order_id' => $order->id, 'product_id' => $product->id, 'unit_price' => 125000, 'quantity' => 2, 'subtotal' => 250000]);
         $this->assertDatabaseHas('products', ['id' => $product->id, 'stock' => 3]);
         $this->get(route('checkout.success', $order->reference))->assertOk()->assertSee($order->reference)->assertSee($product->name);
-        $this->post('/checkout', [...$this->receiver(), 'checkout_token' => $token])->assertRedirect(route('checkout.success', $order->reference));
+        $this->post('/checkout', [...$this->receiver(), 'checkout_token' => $token])->assertRedirect(route('payment.show', $order->reference));
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseHas('products', ['id' => $product->id, 'stock' => 3]);
     }

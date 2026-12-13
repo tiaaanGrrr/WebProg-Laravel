@@ -89,6 +89,16 @@ php artisan app:create-admin admin@toko.test
 
 Masukkan password saat diminta, lalu login di **http://127.0.0.1:8000/admin/login**.
 
+### Demo pembayaran QR
+
+Setelah checkout, pembeli masuk ke halaman QR. Halaman itu mengecek status pesanan tiap 2 detik dan
+berubah sendiri menjadi **Pembayaran Berhasil** begitu pesanan lunas. Ada dua cara membayarnya:
+
+- **Di laptop saja:** tekan **Simulasikan Pembayaran**.
+- **Scan pakai HP** (HP dan laptop di Wi-Fi yang sama): jalankan `php artisan serve --host=0.0.0.0`, lalu buka situs
+  di laptop lewat IP Wi-Fi laptop (lihat `ipconfig`), misalnya `http://192.168.1.10:8000`. Isi QR mengikuti alamat
+  yang sedang dibuka, jadi QR dari `127.0.0.1` tidak bisa dibuka di HP.
+
 ## 5. (Opsional) Pakai MySQL / XAMPP
 
 Ubah `.env`:
@@ -164,4 +174,4 @@ php artisan test
 
 ---
 
-Catatan: transaksi bersifat **demo** (tanpa pembayaran). Font: Cinzel & Inter (SIL OFL), Noto Serif SC (Google Fonts).
+Catatan: transaksi bersifat **demo** (pembayaran QR hanya simulasi, bukan QRIS asli). Font: Cinzel & Inter (SIL OFL), Noto Serif SC (Google Fonts).
