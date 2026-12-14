@@ -49,7 +49,8 @@ function misc() {
 
     document.querySelectorAll('[data-confirm-delete]').forEach((form) => {
         form.addEventListener('submit', (event) => {
-            if (!window.confirm('Hapus produk ini? Produk tidak akan tampil lagi di toko.')) event.preventDefault();
+            const message = form.dataset.confirmDelete || 'Hapus produk ini? Produk tidak akan tampil lagi di toko.';
+            if (!window.confirm(message)) event.preventDefault();
         });
     });
 

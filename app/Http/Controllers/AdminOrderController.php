@@ -102,4 +102,33 @@ class AdminOrderController extends Controller
 
         return redirect()->route('admin.orders.show', $order)->with('status', 'Simulasi pelacakan maju satu langkah.');
     }
+
+    /**
+     * Hapus satu pesanan. Stok dikembalikan kalau pesanan belum dibatalkan
+     * (pesanan yang dibatalkan sudah mengembalikan stok saat pembatalan).
+     */
+    public function destroy(Order $order): RedirectResponse
+    {
+        $returned = DB::transaction(function () use ($order): int {
+            $order = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $units = 0;
+            if ($order->status !== 'dibatalkan') {
+                foreach ($order->items()->whereNotNull('product_id')->get() as $item) {
+                    Product::whereKey($item->product_id)->increment('stock', $item->quantity);
+                    $units += $item->quantity;
+                }
+            }
+            $order->shipmentEvents()->delete();
+            $order->items()->delete();
+            $order->delete();
+
+            return $units;
+        });
+
+        $message = "Pesanan {$order->reference} dihapus.".($returned ? " Stok {$returned} barang dikembalikan." : '');
+        $back = url()->previous();
+        $fromList = str_starts_with($back, route('admin.orders.index')) && ! str_starts_with($back, route('admin.orders.show', $order));
+
+        return ($fromList ? redirect()->to($back) : redirect()->route('admin.orders.index'))->with('status', $message);
+    }
 }

@@ -79,6 +79,7 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+        Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
         Route::post('/orders/{order}/ship', [AdminOrderController::class, 'ship'])->name('orders.ship');
         Route::post('/orders/{order}/tracking', [AdminOrderController::class, 'track'])->name('orders.track');
         Route::post('/orders/{order}/tracking/advance', [AdminOrderController::class, 'advance'])->name('orders.advance');

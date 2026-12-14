@@ -16,7 +16,13 @@
                 <td>Rp {{ number_format($order->total, 0, ',', '.') }}</td>
                 <td><span class="status-badge status-badge--{{ $order->status }}">{{ \App\Models\Order::STATUS_LABELS[$order->status] }}</span> @include('partials.payment-badge')@if($order->tracking_number)<span class="d-block small font-monospace text-muted-warm mt-1">{{ $order->tracking_number }}</span>@endif</td>
                 <td class="small">{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td>
-                <td class="pe-4 text-end"><a class="btn btn-outline-primary btn-sm" href="{{ route('admin.orders.show', $order) }}">Detail</a></td>
+                <td class="pe-4 text-end text-nowrap">
+                    <a class="btn btn-outline-primary btn-sm" href="{{ route('admin.orders.show', $order) }}">Detail</a>
+                    <form class="d-inline" method="POST" action="{{ route('admin.orders.destroy', $order) }}" data-confirm-delete="Hapus pesanan {{ $order->reference }}? Riwayat pembayaran dan lacak paketnya ikut terhapus. Tindakan ini tidak bisa dibatalkan.">
+                        @csrf @method('DELETE')
+                        <button class="btn btn-outline-danger btn-sm btn-icon-delete" type="submit" title="Hapus pesanan" aria-label="Hapus pesanan {{ $order->reference }}"><i class="bi bi-trash3"></i></button>
+                    </form>
+                </td>
             </tr>
         @empty<tr><td colspan="7" class="text-center py-5 text-muted-warm">Tidak ada pesanan pada daftar ini. Coba kata kunci atau status lain.</td></tr>@endforelse</tbody>
     </table>

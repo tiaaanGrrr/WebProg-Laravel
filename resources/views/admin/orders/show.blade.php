@@ -3,7 +3,13 @@
 @section('title', 'Detail Pesanan | '.config('toko.nama'))
 @section('eyebrow', 'Pesanan Masuk')
 @section('heading', $order->reference)
-@section('actions')<a class="btn btn-outline-secondary btn-sm" href="{{ route('admin.orders.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke Pesanan</a>@endsection
+@section('actions')
+    <a class="btn btn-outline-secondary btn-sm" href="{{ route('admin.orders.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke Pesanan</a>
+    <form class="d-inline" method="POST" action="{{ route('admin.orders.destroy', $order) }}" data-confirm-delete="Hapus pesanan {{ $order->reference }}? Riwayat pembayaran dan lacak paketnya ikut terhapus. Tindakan ini tidak bisa dibatalkan.">
+        @csrf @method('DELETE')
+        <button class="btn btn-outline-danger btn-sm" type="submit"><i class="bi bi-trash3 me-1"></i>Hapus</button>
+    </form>
+@endsection
 @section('content')
 @include('admin.messages')
 <div class="row g-4">
