@@ -664,7 +664,11 @@ a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
 // Simulasi Altar 3D
 // ============================================================
 .altar-stage-wrap { position: relative; border-radius: $border-radius-lg; overflow: hidden; background: #1a0709; box-shadow: $box-shadow; }
-@include media-breakpoint-up(lg) { .altar-stage-wrap { position: sticky; top: 110px; } }
+@include media-breakpoint-up(lg) {
+  // Seluruh kolom kiri (3D + tombol contoh) menempel bersama, dan tingginya dibatasi agar muat di layar laptop
+  .altar-sticky { position: sticky; top: 100px; z-index: 1; }
+  .altar-stage { max-height: calc(100vh - 190px); }
+}
 .altar-stage {
   aspect-ratio: 4 / 3; min-height: 300px; width: 100%;
   canvas { display: block; touch-action: none; }
