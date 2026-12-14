@@ -4,6 +4,7 @@
 @section('subheading', 'Ringkasan koleksi dan pesanan '.config('toko.nama').'.')
 @section('actions')<a class="btn btn-primary btn-sm" href="{{ route('admin.products.create') }}"><i class="bi bi-plus-lg me-1"></i>Tambah Produk</a>@endsection
 @section('content')
+@include('admin.messages')
 <div class="row g-3 mb-4" data-reveal-stagger>
     <div class="col-sm-6 col-xl-3"><article class="metric-card"><i class="bi bi-box-seam"></i><h2>Total Produk</h2><strong>{{ number_format($productCount, 0, ',', '.') }}</strong><p>Jenis produk dalam katalog</p></article></div>
     <div class="col-sm-6 col-xl-3"><article class="metric-card"><i class="bi bi-receipt"></i><h2>Total Pesanan</h2><strong>{{ number_format($orderCount, 0, ',', '.') }}</strong><p>Seluruh status pesanan</p></article></div>
@@ -79,4 +80,29 @@
         </section>
     </div>
 </div>
+
+{{-- Untuk demo: kosongkan semua pesanan --}}
+<section class="surface danger-zone mt-4" aria-labelledby="reset-orders-title">
+    <details @if($errors->has('confirmation')) open @endif>
+        <summary class="d-flex align-items-center gap-2">
+            <i class="bi bi-exclamation-octagon text-danger"></i>
+            <h2 id="reset-orders-title" class="h6 font-display text-uppercase mb-0">Kosongkan Semua Pesanan</h2>
+            <span class="small text-muted-warm ms-auto">untuk demo</span>
+        </summary>
+        <div class="mt-3">
+            <p class="small mb-2">Menghapus <strong>{{ $orderCount ?? \App\Models\Order::count() }} pesanan</strong> beserta rincian barang, pembayaran, dan riwayat lacak paket. Stok dari pesanan yang belum dibatalkan dikembalikan ke produk. Akun pelanggan dan produk tidak dihapus. <strong class="text-danger">Tindakan ini tidak bisa dibatalkan.</strong></p>
+            <form method="POST" action="{{ route('admin.orders.reset') }}" class="row g-2 align-items-end">
+                @csrf
+                <div class="col-sm-7 col-lg-5">
+                    <label class="form-label small" for="reset-confirmation">Ketik <code>{{ \App\Http\Controllers\AdminOrderResetController::CONFIRMATION }}</code> untuk konfirmasi</label>
+                    <input class="form-control @error('confirmation') is-invalid @enderror" id="reset-confirmation" name="confirmation" autocomplete="off" required>
+                    @error('confirmation')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-sm-5 col-lg-3">
+                    <button class="btn btn-danger w-100" type="submit"><i class="bi bi-trash3 me-1"></i>Kosongkan Pesanan</button>
+                </div>
+            </form>
+        </div>
+    </details>
+</section>
 @endsection

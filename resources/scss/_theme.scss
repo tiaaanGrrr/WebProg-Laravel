@@ -713,3 +713,11 @@ a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
   strong { color: $gold-light; } small { color: rgba(#fff, .75); } > .bi { color: $gold-light; }
   &:hover { color: #fff; }
 }
+
+// Zona berbahaya (kosongkan pesanan) di dashboard admin
+.danger-zone {
+  border: 1.5px dashed rgba(#c0141d, .45) !important;
+  summary { cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } }
+  summary::after { content: '\F282'; font-family: 'bootstrap-icons'; color: $muted; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(180deg); }
+}

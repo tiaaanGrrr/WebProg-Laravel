@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\AdminOrderReportController;
+use App\Http\Controllers\AdminOrderResetController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminSessionController;
 use App\Http\Controllers\CheckoutController;
@@ -74,6 +75,7 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/reports/orders/export', [AdminOrderReportController::class, 'export'])->name('reports.orders.export');
         Route::post('/logout', [AdminSessionController::class, 'destroy'])->name('logout');
         Route::resource('products', AdminProductController::class)->except('show');
+        Route::post('/orders/reset', AdminOrderResetController::class)->name('orders.reset');
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
