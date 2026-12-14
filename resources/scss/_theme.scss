@@ -668,6 +668,7 @@ a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
 .altar-stage {
   aspect-ratio: 4 / 3; min-height: 300px; width: 100%;
   canvas { display: block; touch-action: none; }
+  overscroll-behavior: contain; // putar/zoom 3D tidak ikut menggulir halaman
   &.no-webgl .altar-stage__fallback { display: flex; }
 }
 .altar-stage__fallback { display: none; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 2rem; color: $gold-light; margin: 0; }

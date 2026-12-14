@@ -13,7 +13,7 @@
     <div class="row g-4">
         <div class="col-lg-7">
             <div class="altar-stage-wrap">
-                <div class="altar-stage" data-three="altar" role="img" aria-label="Tampilan 3D penataan altar sesuai pilihan Anda">
+                <div class="altar-stage" data-three="altar" data-lenis-prevent role="img" aria-label="Tampilan 3D penataan altar sesuai pilihan Anda">
                     <p class="altar-stage__fallback"><i class="bi bi-badge-3d me-1"></i>Browser ini tidak mendukung tampilan 3D. Pilihan Anda tetap bisa dijadikan paket.</p>
                 </div>
                 <div class="altar-toolbar">
