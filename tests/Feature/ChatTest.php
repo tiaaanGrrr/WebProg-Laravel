@@ -29,7 +29,7 @@ class ChatTest extends TestCase
         $conversation = Conversation::firstWhere('user_id', $buyer->id);
         $this->assertSame(1, $conversation->admin_unread);
 
-        $this->actingAs($admin, 'web');
+        $this->actingAs($admin, 'web'); // guard admin ditulis jelas: request sebelumnya memakai guard pembeli
         $this->get(route('admin.chat.index'))->assertOk()->assertSee('Budi Pembeli')->assertSee('Halo, kapan dikirim?');
         $this->get(route('admin.chat.show', $conversation))->assertOk()->assertSee($order->reference);
         $this->assertSame(0, $conversation->refresh()->admin_unread);

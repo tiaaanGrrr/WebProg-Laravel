@@ -93,6 +93,22 @@ class ReviewTest extends TestCase
         $this->post(route('orders.complete', $others->reference))->assertNotFound();
     }
 
+    public function test_home_best_sellers_prefer_reviewed_products_and_mix_categories(): void
+    {
+        $buyer = User::factory()->create();
+        $lilin = Product::factory()->create(['name' => 'Lilin Lama', 'category' => 'Lilin Sembahyang']);
+        $kertas = Product::factory()->create(['name' => 'Kertas Lama', 'category' => 'Kertas Sembahyang']);
+        foreach (['Hio Baru A', 'Hio Baru B', 'Hio Baru C', 'Hio Baru D'] as $name) {
+            Product::factory()->create(['name' => $name, 'category' => 'Hio & Incense']);
+        }
+        $reviewed = Product::factory()->create(['name' => 'Minyak Diulas', 'category' => 'Minyak Sembahyang']);
+        $order = $this->completedOrder($buyer, $reviewed, 'dibatalkan'); // belum ada penjualan yang dihitung
+        Review::create(['order_id' => $order->id, 'product_id' => $reviewed->id, 'user_id' => $buyer->id, 'rating' => 5]);
+
+        $html = $this->get(route('home'))->assertOk()->assertSeeInOrder(['Minyak Diulas', 'Lilin Lama', 'Kertas Lama', 'Hio Baru A'])->getContent();
+        $this->assertStringNotContainsString('Hio Baru B', $html);
+    }
+
     public function test_guests_cannot_review(): void
     {
         $order = $this->completedOrder(User::factory()->create(), $hio = Product::factory()->create());
