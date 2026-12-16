@@ -37,6 +37,8 @@
                 'subtitle' => $active->user?->email,
                 'messages' => $messages,
                 'contextOrder' => null,
+                'deleteUrl' => route('admin.chat.destroy', $active),
+                'deleteConfirm' => 'Hapus percakapan dengan '.($active->user?->name ?? 'pembeli ini').'? Semua pesannya ikut terhapus.',
                 'quick' => ['Halo, terima kasih sudah menghubungi kami 🙏', 'Stok tersedia, silakan dipesan.', 'Pesanan Anda sedang kami proses.'],
             ])
             @if($orders->isNotEmpty())

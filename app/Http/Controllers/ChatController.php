@@ -62,4 +62,12 @@ class ChatController extends Controller
             ? response()->json(['message' => $message->load('order:id,reference')->toChat()], 201)
             : redirect()->route('chat.show');
     }
+
+    /** Pembeli menghapus seluruh riwayat chat miliknya. */
+    public function destroy(Request $request): RedirectResponse
+    {
+        Conversation::where('user_id', $request->user('customer')->id)->delete(); // pesan ikut terhapus (cascade)
+
+        return redirect()->route('chat.show')->with('status', 'Riwayat chat dihapus.');
+    }
 }

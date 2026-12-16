@@ -62,6 +62,31 @@ class ChatTest extends TestCase
         $this->get(route('chat.show'))->assertOk()->assertDontSee('<script>alert(1)</script>', false);
     }
 
+    public function test_buyer_clears_own_chat_and_admin_deletes_a_conversation(): void
+    {
+        $buyer = User::factory()->create();
+        $other = User::factory()->create(['name' => 'Siti Lain']);
+
+        $this->actingAs($other, 'customer')->postJson(route('chat.store'), ['body' => 'Pesan pembeli lain'])->assertCreated();
+        $this->actingAs($buyer, 'customer')->postJson(route('chat.store'), ['body' => 'Halo admin'])->assertCreated();
+        $this->get(route('chat.show'))->assertOk()->assertSee(route('chat.destroy'));
+        $this->delete(route('chat.destroy'))->assertRedirect(route('chat.show'))->assertSessionHas('status', 'Riwayat chat dihapus.');
+        $this->assertDatabaseMissing('conversations', ['user_id' => $buyer->id]);
+        $this->assertDatabaseMissing('messages', ['body' => 'Halo admin']);
+        $this->assertDatabaseHas('messages', ['body' => 'Pesan pembeli lain']); // chat orang lain tidak ikut terhapus
+
+        $conversation = Conversation::firstWhere('user_id', $other->id);
+        $this->delete(route('admin.chat.destroy', $conversation))->assertRedirect(); // pembeli tidak bisa memakai rute admin
+        $this->assertModelExists($conversation);
+
+        $this->actingAs(User::factory()->create(['is_admin' => true]), 'web');
+        $this->get(route('admin.chat.show', $conversation))->assertOk()->assertSee(route('admin.chat.destroy', $conversation));
+        $this->delete(route('admin.chat.destroy', $conversation))
+            ->assertRedirect(route('admin.chat.index'))->assertSessionHas('status', 'Percakapan dengan Siti Lain dihapus.');
+        $this->assertModelMissing($conversation);
+        $this->assertDatabaseMissing('messages', ['body' => 'Pesan pembeli lain']);
+    }
+
     public function test_guests_and_buyers_cannot_open_admin_chat(): void
     {
         $this->get(route('chat.show'))->assertRedirect(route('customer.login'));

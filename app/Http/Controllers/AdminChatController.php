@@ -55,6 +55,15 @@ class AdminChatController extends Controller
             : redirect()->route('admin.chat.show', $conversation);
     }
 
+    /** Admin menghapus satu percakapan beserta semua pesannya. */
+    public function destroy(Conversation $conversation): RedirectResponse
+    {
+        $name = $conversation->user?->name ?? 'pembeli';
+        $conversation->delete();
+
+        return redirect()->route('admin.chat.index')->with('status', "Percakapan dengan {$name} dihapus.");
+    }
+
     private function inbox()
     {
         return Conversation::with(['user:id,name,email', 'latestMessage'])

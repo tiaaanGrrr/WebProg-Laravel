@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ProductSeeder::class,
             DemoOrderSeeder::class, // pesanan contoh: pembayaran, pengiriman, produk terlaris
+            DemoReviewSeeder::class, // pesanan selesai + rating & ulasan contoh
         ]);
     }
 }

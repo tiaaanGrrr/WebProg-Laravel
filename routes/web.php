@@ -50,6 +50,7 @@ Route::middleware(['auth:customer', 'can:shop'])->group(function (): void {
     Route::get('/chat', [ChatController::class, 'show'])->name('chat.show');
     Route::get('/chat/pesan', [ChatController::class, 'messages'])->name('chat.messages');
     Route::post('/chat', [ChatController::class, 'store'])->middleware('throttle:30,1')->name('chat.store');
+    Route::delete('/chat', [ChatController::class, 'destroy'])->name('chat.destroy');
 });
 
 // Dibuka dari HP lewat QR, jadi tanpa login; hanya link bertanda tangan dari halaman pembayaran yang diterima.
@@ -86,6 +87,7 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/chat/{conversation}', [AdminChatController::class, 'show'])->name('chat.show');
         Route::get('/chat/{conversation}/pesan', [AdminChatController::class, 'messages'])->name('chat.messages');
         Route::post('/chat/{conversation}', [AdminChatController::class, 'store'])->middleware('throttle:60,1')->name('chat.store');
+        Route::delete('/chat/{conversation}', [AdminChatController::class, 'destroy'])->name('chat.destroy');
         Route::get('/reports/orders', [AdminOrderReportController::class, 'index'])->name('reports.orders');
         Route::get('/reports/orders/export', [AdminOrderReportController::class, 'export'])->name('reports.orders.export');
         Route::post('/logout', [AdminSessionController::class, 'destroy'])->name('logout');

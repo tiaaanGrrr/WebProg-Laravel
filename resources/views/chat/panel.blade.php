@@ -1,6 +1,7 @@
 {{--
     Panel chat bersama (pembeli & admin).
     $mine: 'customer' | 'admin'; $fetchUrl, $postUrl; $title, $subtitle; $messages (Collection<Message>)
+    $deleteUrl + $deleteConfirm (opsional) — tombol "Hapus chat" di kepala panel
     $contextOrder (Order|null) — pesan pertama otomatis menyertakan nomor pesanan; $quick (array teks cepat)
 --}}
 @php
@@ -14,7 +15,12 @@
             <strong class="d-block text-truncate">{{ $title }}</strong>
             <span class="small text-muted-warm">{{ $subtitle }}</span>
         </div>
-        @isset($headAction){!! $headAction !!}@endisset
+        @if(! empty($deleteUrl))
+            <form class="ms-auto" method="POST" action="{{ $deleteUrl }}" data-confirm-delete="{{ $deleteConfirm ?? 'Hapus semua pesan di chat ini?' }}">
+                @csrf @method('DELETE')
+                <button class="btn btn-outline-danger btn-sm" type="submit" title="Hapus chat" aria-label="Hapus chat"><i class="bi bi-trash3"></i><span class="d-none d-sm-inline ms-1">Hapus chat</span></button>
+            </form>
+        @endif
     </div>
     <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Riwayat chat">
         <div class="chat-empty {{ $initial->isEmpty() ? '' : 'd-none' }}" data-chat-empty>

@@ -6,6 +6,7 @@
 <section class="container-xl py-5">
     <div class="row g-4 justify-content-center">
         <div class="col-lg-8">
+            @if(session('status'))<div class="alert alert-success small py-2" role="status">{{ session('status') }}</div>@endif
             @include('chat.panel', [
                 'mine' => 'customer',
                 'fetchUrl' => route('chat.messages'),
@@ -14,6 +15,8 @@
                 'subtitle' => 'Biasanya membalas di jam operasional toko',
                 'messages' => $messages,
                 'contextOrder' => $contextOrder,
+                'deleteUrl' => $messages->isNotEmpty() ? route('chat.destroy') : null,
+                'deleteConfirm' => 'Hapus seluruh riwayat chat dengan admin? Pesan akan hilang untuk Anda dan admin.',
                 'quick' => $messages->isEmpty() ? ['Apakah stok produk ini tersedia?', 'Hio mana yang wanginya paling lembut?', 'Kapan pesanan saya dikirim?'] : [],
             ])
         </div>
