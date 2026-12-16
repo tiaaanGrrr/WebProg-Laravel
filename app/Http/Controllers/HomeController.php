@@ -14,8 +14,8 @@ class HomeController extends Controller
     {
         return view('home', [
             // Produk terlaris = paling banyak terjual dari pesanan yang tidak dibatalkan
-            'products' => Product::where('category', '!=', 'Paket')->where('stock', '>', 0)->bestSelling()->limit(4)->get(),
-            'bundles' => Product::where('category', 'Paket')->where('stock', '>', 0)->oldest('id')->limit(2)->get(),
+            'products' => Product::where('category', '!=', 'Paket')->where('stock', '>', 0)->bestSelling()->withRating()->limit(4)->get(),
+            'bundles' => Product::where('category', 'Paket')->where('stock', '>', 0)->withRating()->oldest('id')->limit(2)->get(),
         ]);
     }
 }

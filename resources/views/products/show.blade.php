@@ -20,7 +20,7 @@
         <div class="col-lg-6" data-reveal="right">
             <a class="eyebrow eyebrow--start text-decoration-none" href="{{ route('products.index', ['category' => $product->category]) }}">{{ $product->category }}</a>
             <h1 class="display-6 mt-3">{{ $product->name }}</h1>
-            <div class="rating mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <a class="d-inline-block mb-3 text-decoration-none" href="#ulasan">@include('partials.rating-stars', ['avg' => $product->ratingAverage(), 'count' => $product->ratingCount()])</a>
             <p class="price display-6 mb-1">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
             <p class="stock-note mb-4">
                 @if($product->stock > 0)<i class="bi bi-check-circle-fill text-success me-1"></i>Stok tersedia: {{ $product->stock }}@else<i class="bi bi-x-circle-fill text-danger me-1"></i>Stok habis @endif
@@ -30,6 +30,7 @@
             <div class="border-top border-bottom py-4 mb-4">
                 <h2 class="h6 font-display text-uppercase">Deskripsi Produk</h2>
                 <p class="text-muted-warm mb-0" style="white-space: pre-wrap">{{ $product->description }}</p>
+                @if($product->hasAroma())<div class="mt-4">@include('partials.aroma-profile', ['product' => $product])</div>@endif
             </div>
 
             @if($product->stock > 0)
@@ -56,6 +57,8 @@
             <a class="d-inline-block mt-4 small" href="{{ route('products.index') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke koleksi</a>
         </div>
     </article>
+
+    @include('products.reviews', ['product' => $product, 'reviews' => $reviews, 'breakdown' => $ratingBreakdown])
 
     @if($relatedProducts->isNotEmpty())
         <section class="pt-5 mt-5 border-top" aria-labelledby="related-title">

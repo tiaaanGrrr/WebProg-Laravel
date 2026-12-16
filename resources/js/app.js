@@ -13,6 +13,7 @@ import { initPayment } from './payment.js';
 import { initOrders } from './orders.js';
 import { initCustomPackage } from './package.js';
 import { initAltar } from './altar.js';
+import { initChat, initReviewForm } from './chat.js';
 
 window.bootstrap = bootstrap;
 
@@ -118,11 +119,13 @@ function catalog() {
     const grid = root.querySelector('[data-catalog-grid]');
     const cards = [...root.querySelectorAll('[data-catalog-item]')];
     const chips = [...root.querySelectorAll('[data-filter-category]')];
+    const aromaChips = [...root.querySelectorAll('[data-filter-aroma]')];
     const search = root.querySelector('[data-catalog-search]');
     const sort = root.querySelector('[data-catalog-sort]');
     const params = new URLSearchParams(window.location.search);
     let category = params.get('category') ?? '';
     let query = params.get('q') ?? '';
+    let aroma = params.get('wangi') ?? '';
     if (search) search.value = query;
 
     const norm = (v) => String(v ?? '').toLocaleLowerCase('id-ID').trim();
@@ -135,17 +138,20 @@ function catalog() {
             const card = wrap.querySelector('[data-product-card]');
             const cat = norm(card.dataset.productCategory);
             const text = norm(`${card.dataset.productName} ${card.dataset.productCategory} ${card.querySelector('.product-card__description')?.textContent ?? ''}`);
-            const show = (!category || keywords.some((k) => cat.includes(k))) && (!query || text.includes(norm(query)));
+            const show = (!category || keywords.some((k) => cat.includes(k))) && (!query || text.includes(norm(query)))
+                && (!aroma || card.dataset.productAroma === aroma);
             wrap.classList.toggle('d-none', !show);
             if (show) visible += 1;
         });
         chips.forEach((chip) => chip.classList.toggle('active', norm(chip.dataset.filterCategory) === norm(category)));
+        aromaChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.filterAroma === aroma));
         root.querySelector('[data-catalog-summary]').textContent = `${visible} dari ${cards.length} produk ditampilkan`;
         root.querySelector('[data-catalog-empty]').hidden = visible > 0;
         root.querySelector('[data-empty-message]').textContent = cards.length ? 'Tidak ada produk yang cocok. Coba kata kunci atau kategori lain.' : 'Koleksi sedang diperbarui. Silakan kunjungi kembali nanti.';
         const url = new URL(window.location.href);
         query ? url.searchParams.set('q', query) : url.searchParams.delete('q');
         category ? url.searchParams.set('category', category) : url.searchParams.delete('category');
+        aroma ? url.searchParams.set('wangi', aroma) : url.searchParams.delete('wangi');
         history.replaceState({}, '', url);
     }
 
@@ -162,7 +168,17 @@ function catalog() {
         sorted.forEach((w) => grid.append(w));
     }
 
-    chips.forEach((chip) => chip.addEventListener('click', () => { category = chip.dataset.filterCategory; apply(); }));
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+        category = chip.dataset.filterCategory;
+        if (norm(category) !== 'hio') aroma = '';
+        apply();
+    }));
+    // Memilih wangi otomatis menampilkan kategori Hio & Dupa
+    aromaChips.forEach((chip) => chip.addEventListener('click', () => {
+        aroma = chip.dataset.filterAroma;
+        if (aroma) category = 'hio';
+        apply();
+    }));
     search?.addEventListener('input', () => { query = search.value.trim(); apply(); });
     sort?.addEventListener('change', () => {
         applySort();
@@ -175,7 +191,7 @@ function catalog() {
         applySort();
     }
     root.querySelector('[data-reset-filters]')?.addEventListener('click', () => {
-        query = ''; category = ''; if (search) search.value = '';
+        query = ''; category = ''; aroma = ''; if (search) search.value = '';
         apply();
     });
     apply();
@@ -189,6 +205,8 @@ function boot() {
     initOrders();
     initCustomPackage();
     initAltar();
+    initChat();
+    initReviewForm();
     initThree();
     initEffects();
 }

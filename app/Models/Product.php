@@ -24,7 +24,57 @@ class Product extends Model
         'price',
         'stock',
         'image',
+        'aroma_family',
+        'aroma_notes',
+        'aroma_intensity',
+        'burn_minutes',
     ];
+
+    protected function casts(): array
+    {
+        return ['aroma_intensity' => 'integer', 'burn_minutes' => 'integer'];
+    }
+
+    /** Punya profil wangi (dupa/hio)? */
+    public function hasAroma(): bool
+    {
+        return $this->aroma_family !== null || $this->aroma_notes !== null;
+    }
+
+    /** @return array{label: string, icon: string, ciri: string}|null */
+    public function aromaFamily(): ?array
+    {
+        return config('toko.aroma.keluarga.'.$this->aroma_family);
+    }
+
+    public function aromaIntensityLabel(): ?string
+    {
+        return config('toko.aroma.intensitas.'.$this->aroma_intensity);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** Tambahkan reviews_avg_rating & reviews_count (dipakai kartu produk dan halaman detail). */
+    public function scopeWithRating(Builder $query): Builder
+    {
+        return $query->withAvg('reviews', 'rating')->withCount('reviews');
+    }
+
+    /** Rata-rata bintang (1 desimal) atau null kalau belum ada ulasan. */
+    public function ratingAverage(): ?float
+    {
+        $avg = array_key_exists('reviews_avg_rating', $this->attributes) ? $this->attributes['reviews_avg_rating'] : $this->reviews()->avg('rating');
+
+        return $avg === null ? null : round((float) $avg, 1);
+    }
+
+    public function ratingCount(): int
+    {
+        return (int) (array_key_exists('reviews_count', $this->attributes) ? $this->attributes['reviews_count'] : $this->reviews()->count());
+    }
 
     public function orderItems(): HasMany
     {

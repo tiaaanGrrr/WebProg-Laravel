@@ -56,4 +56,18 @@ return [
         'diskon' => [3 => 5, 4 => 8, 5 => 12],
         'maks_item' => 30,
     ],
+
+    /*
+    | Profil wangi dupa / hio (ditampilkan di katalog & detail produk, bisa diubah admin per produk)
+    */
+    'aroma' => [
+        'keluarga' => [
+            'kayu' => ['label' => 'Kayu', 'icon' => 'bi-tree', 'ciri' => 'Hangat, dalam, dan menenangkan'],
+            'bunga' => ['label' => 'Bunga', 'icon' => 'bi-flower1', 'ciri' => 'Manis, lembut, dan segar'],
+            'rempah' => ['label' => 'Rempah', 'icon' => 'bi-cup-hot', 'ciri' => 'Hangat dan sedikit pedas'],
+            'resin' => ['label' => 'Resin', 'icon' => 'bi-cloud-haze2', 'ciri' => 'Kuat, berasap, khas klenteng'],
+            'herbal' => ['label' => 'Herbal', 'icon' => 'bi-wind', 'ciri' => 'Segar, ringan, dan bersih'],
+        ],
+        'intensitas' => [1 => 'Lembut', 2 => 'Sedang', 3 => 'Kuat'],
+    ],
 ];

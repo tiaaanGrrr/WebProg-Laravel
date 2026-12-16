@@ -135,7 +135,11 @@ function CenserWithIncense({ variant, hio }) {
     const scale = brass ? 0.33 : 0.34;
     const baseY = brass ? 0.9 : 0.88;
     const tips = useMemo(() => incenseTips(baseY), [baseY]);
-    const stick = hio === 'gaharu' ? '#3d2418' : '#a27a52';
+    const STICK_COLORS = {
+        gaharu: '#3d2418', cendana: '#a27a52', campur: '#4a2c1c', melati: '#e8e1cf', mawar: '#a3173a', teratai: '#d98aa8',
+        cempaka: '#d6b23a', kayumanis: '#8a3a1c', kemenyan: '#c08a3a', lavender: '#7a55b0', pandan: '#4f8a3a',
+    };
+    const stick = STICK_COLORS[hio] ?? '#a27a52';
     return (
         <group position={[0, brass ? 0.77 * scale : 0, -0.32]} scale={scale}>
             {variant ? (brass ? <Censer /> : <CeramicCenser />) : null}

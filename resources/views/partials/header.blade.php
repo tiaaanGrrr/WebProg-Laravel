@@ -46,6 +46,7 @@
                         @auth('customer')
                             <li><span class="dropdown-item-text small text-muted">Halo, {{ auth('customer')->user()->name }}</span></li>
                             <li><a class="dropdown-item rounded-3" href="{{ route('orders.index') }}"><i class="bi bi-bag-check me-2"></i>Pesanan Saya</a></li>
+                            <li><a class="dropdown-item rounded-3" href="{{ route('chat.show') }}"><i class="bi bi-chat-dots me-2"></i>Chat Admin</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form action="{{ route('customer.logout') }}" method="POST">@csrf
@@ -60,6 +61,12 @@
                     </ul>
                 </div>
 
+                @auth('customer')
+                    <a class="nav-icon-btn" href="{{ route('chat.show') }}" aria-label="Chat dengan admin{{ ($chatUnread ?? 0) ? ', '.$chatUnread.' pesan baru' : '' }}" title="Chat dengan admin">
+                        <i class="bi bi-chat-dots"></i>
+                        @if($chatUnread ?? 0)<span class="cart-badge">{{ $chatUnread > 9 ? '9+' : $chatUnread }}</span>@endif
+                    </a>
+                @endauth
                 <button class="nav-icon-btn" type="button" data-open-cart aria-label="Buka keranjang">
                     <i class="bi bi-bag"></i>
                     <span class="cart-badge d-none" data-cart-count>0</span>

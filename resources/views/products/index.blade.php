@@ -37,6 +37,18 @@
         </div>
     </div>
 
+    <div class="container-xl pt-4">
+        <div class="aroma-filter" data-aroma-filter>
+            <span class="aroma-filter__label"><i class="bi bi-wind me-1"></i>Pilih dupa berdasarkan wangi</span>
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter wangi dupa">
+                <button class="filter-chip filter-chip--sm" type="button" data-filter-aroma="">Semua wangi</button>
+                @foreach(config('toko.aroma.keluarga') as $key => $family)
+                    <button class="filter-chip filter-chip--sm" type="button" data-filter-aroma="{{ $key }}" title="{{ $family['ciri'] }}"><i class="bi {{ $family['icon'] }} me-1"></i>{{ $family['label'] }}</button>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
     <div class="container-xl py-5">
         @include('admin.messages')
         <p class="small text-muted-warm mb-4" data-catalog-summary aria-live="polite">{{ $products->count() }} produk tersedia</p>

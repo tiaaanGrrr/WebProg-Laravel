@@ -37,5 +37,8 @@ class ProductSeeder extends Seeder
 
         // Produk meja altar & perlengkapan persembahan (untuk Simulasi Altar dan Paket Custom)
         $this->call(AltarProductSeeder::class);
+
+        // Varian hio/dupa + profil wangi
+        $this->call(IncenseProductSeeder::class);
     }
 }

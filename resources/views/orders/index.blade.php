@@ -18,7 +18,14 @@
                     <span class="status-badge status-badge--{{ $order->status }}">{{ $order->status === 'diproses' && $order->tracking_number ? $order->journeyLabel() : \App\Models\Order::STATUS_LABELS[$order->status] }}</span>
                     <p class="price mt-1">Rp {{ number_format($order->total, 0, ',', '.') }}</p>
                 </div>
-                <a class="btn btn-outline-primary btn-sm" href="{{ route('orders.show', $order->reference) }}">{{ $order->tracking_number ? 'Lacak' : 'Lihat Detail' }}</a>
+                <div class="d-flex flex-column gap-1 align-items-stretch">
+                    @if($order->canBeReviewed() && (int) $order->reviews_count === 0)
+                        <a class="btn btn-primary btn-sm" href="{{ route('orders.show', $order->reference) }}#penilaian"><i class="bi bi-star me-1"></i>Beri Penilaian</a>
+                    @elseif($order->canBeReviewed())
+                        <span class="badge rounded-pill badge-review"><i class="bi bi-star-fill me-1"></i>Sudah dinilai</span>
+                    @endif
+                    <a class="btn btn-outline-primary btn-sm" href="{{ route('orders.show', $order->reference) }}">{{ $order->tracking_number ? 'Lacak' : 'Lihat Detail' }}</a>
+                </div>
             </article>
         @empty
             <div class="surface text-center py-5">

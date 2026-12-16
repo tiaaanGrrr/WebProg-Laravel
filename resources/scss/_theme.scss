@@ -722,3 +722,72 @@ a:not(.btn):hover { text-decoration: underline; text-underline-offset: 3px; }
   details[open] summary::after { transform: rotate(180deg); }
 }
 .btn-icon-delete { width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; border-radius: 50%; margin-left: .35rem; vertical-align: middle; letter-spacing: 0; }
+
+// ============================================================
+// Profil wangi dupa
+// ============================================================
+.filter-chip--sm { padding: .3rem .8rem; font-size: .72rem; }
+.aroma-filter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .85rem 1.1rem;
+  background: $ivory; border: 1px solid rgba($gold, .35); border-radius: 16px;
+}
+.aroma-filter__label { font-size: .8rem; font-weight: 700; color: $crimson; letter-spacing: .02em; }
+.aroma-chip {
+  display: inline-flex; align-items: center; gap: .35rem; margin: 0 0 .4rem; padding: .15rem .6rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 600; color: $gold-dark; background: rgba($gold, .14);
+  i { color: $crimson; }
+}
+.aroma-profile { padding: 1.1rem 1.2rem; border-radius: 16px; background: $ivory; border: 1px solid rgba($gold, .35); }
+.aroma-profile__family { display: flex; align-items: center; gap: .75rem; small { color: $muted; } strong { color: $crimson; font-family: $font-family-display; } }
+.aroma-profile__icon { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.3rem; background: linear-gradient(135deg, $crimson, $crimson-deep); color: $gold-light; }
+.aroma-meter {
+  display: inline-flex; gap: .25rem;
+  span { width: 22px; height: 7px; border-radius: 999px; background: rgba($gold, .25); &.is-on { background: linear-gradient(90deg, $gold, $crimson); } }
+}
+.aroma-profile__notes { font-style: italic; color: $body-color; }
+
+// ---------- Rating & ulasan ----------
+.rating { display: inline-flex; align-items: center; gap: .1rem; white-space: nowrap; }
+.rating__text { color: $muted; letter-spacing: 0; margin-left: .35rem; font-size: .76rem; strong { color: $ink; } }
+.rating--empty { color: rgba($gold, .45); }
+.rating--lg { font-size: 1.05rem; }
+.review-summary__score { font-family: $font-family-display; font-size: 3rem; line-height: 1; color: $ink; }
+.review-bar { display: grid; grid-template-columns: 2.4rem 1fr 1.8rem; align-items: center; gap: .6rem; font-size: .82rem; margin-bottom: .35rem; .bi { color: $gold; font-size: .7rem; } }
+.review-bar__track { height: .45rem; background: rgba($ink, .08); border-radius: 99px; overflow: hidden; }
+.review-bar__fill { height: 100%; background: $gold; border-radius: inherit; }
+.review-item { padding: 1.1rem 0; border-bottom: 1px solid rgba($ink, .08); &:first-child { padding-top: 0; } }
+.review-item__avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: rgba($crimson, .1); color: $crimson; font-weight: 600; }
+.review-item__verified { font-size: .72rem; color: #2f7d4f; }
+
+// Form bintang (radio) — urutan terbalik agar hover menyala ke kiri
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: .15rem; }
+.star-input input { position: absolute; opacity: 0; pointer-events: none; }
+.star-input label { cursor: pointer; font-size: 1.6rem; color: rgba($ink, .2); transition: color .15s, transform .15s; line-height: 1; }
+.star-input label:hover, .star-input label:hover ~ label, .star-input input:checked ~ label { color: $gold; }
+.star-input label:hover { transform: scale(1.12); }
+.star-input input:focus-visible + label { outline: 2px solid $crimson; outline-offset: 2px; border-radius: 4px; }
+.review-form__item { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba($ink, .08); &:last-of-type { border-bottom: 0; } img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: .6rem; } }
+.badge-review { background: rgba($gold, .18); color: $gold-dark; font-weight: 600; }
+
+// ---------- Chat ----------
+.chat-shell { display: flex; flex-direction: column; height: min(72vh, 640px); background: #fff; border: 1px solid rgba($ink, .08); border-radius: 1.1rem; overflow: hidden; }
+.chat-shell__head { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.1rem; border-bottom: 1px solid rgba($ink, .08); background: $paper; }
+.chat-shell__avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: $crimson; color: #fff; flex: none; }
+.chat-log { flex: 1; overflow-y: auto; padding: 1.1rem; display: flex; flex-direction: column; gap: .45rem; background: linear-gradient(180deg, rgba($paper, .55), #fff); overscroll-behavior: contain; }
+.chat-day { align-self: center; font-size: .72rem; color: $muted; background: rgba($ink, .05); padding: .15rem .7rem; border-radius: 99px; margin: .4rem 0; }
+.chat-bubble { max-width: min(78%, 520px); padding: .55rem .8rem .4rem; border-radius: 1rem; font-size: .92rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 1px 2px rgba($ink, .06); }
+.chat-bubble--theirs { align-self: flex-start; background: #fff; border: 1px solid rgba($ink, .08); border-bottom-left-radius: .3rem; }
+.chat-bubble--mine { align-self: flex-end; background: $crimson; color: #fff; border-bottom-right-radius: .3rem; .chat-bubble__meta { color: rgba(#fff, .75); } .chat-bubble__order { background: rgba(#fff, .18); color: #fff; } }
+.chat-bubble__meta { display: block; text-align: right; font-size: .68rem; color: $muted; margin-top: .15rem; }
+.chat-bubble__order { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; background: rgba($gold, .18); color: $ink; border-radius: .4rem; padding: .05rem .45rem; margin-bottom: .3rem; text-decoration: none; }
+.chat-empty { margin: auto; text-align: center; color: $muted; max-width: 300px; .bi { font-size: 2.2rem; color: $gold; display: block; margin-bottom: .5rem; } }
+.chat-form { display: flex; gap: .5rem; align-items: flex-end; padding: .75rem; border-top: 1px solid rgba($ink, .08); background: #fff; textarea { resize: none; max-height: 8rem; border-radius: .9rem; } .btn { border-radius: 50%; width: 2.7rem; height: 2.7rem; padding: 0; flex: none; } }
+.chat-context { display: flex; align-items: center; gap: .5rem; font-size: .8rem; padding: .45rem .9rem; background: rgba($gold, .14); border-top: 1px solid rgba($gold, .25); }
+.chat-quick { display: flex; gap: .4rem; overflow-x: auto; padding: .5rem .75rem 0; button { white-space: nowrap; font-size: .78rem; } }
+.chat-inbox { max-height: min(72vh, 640px); overflow-y: auto; }
+.chat-inbox__item { display: flex; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid rgba($ink, .06); color: inherit; text-decoration: none; &:hover { background: rgba($gold, .08); } &.active { background: rgba($crimson, .07); border-left: 3px solid $crimson; } }
+.chat-inbox__preview { font-size: .8rem; color: $muted; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-unread-dot { min-width: 1.3rem; height: 1.3rem; padding: 0 .35rem; border-radius: 99px; background: $crimson; color: #fff; font-size: .7rem; display: inline-grid; place-items: center; font-weight: 600; }
+
+.min-w-0 { min-width: 0; }
+.flex-none { flex: none; }

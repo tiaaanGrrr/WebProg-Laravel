@@ -4,6 +4,10 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\AdminOrderReportController;
 use App\Http\Controllers\AdminOrderResetController;
+use App\Http\Controllers\AdminReviewController;
+use App\Http\Controllers\AdminChatController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminSessionController;
 use App\Http\Controllers\CheckoutController;
@@ -41,6 +45,11 @@ Route::middleware(['auth:customer', 'can:shop'])->group(function (): void {
     Route::get('/orders/{order:reference}/success', [CheckoutController::class, 'success'])->name('checkout.success');
     Route::get('/orders', [CustomerOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order:reference}', [CustomerOrderController::class, 'show'])->name('orders.show');
+    Route::post('/orders/{order:reference}/complete', [CustomerOrderController::class, 'complete'])->middleware('throttle:20,1')->name('orders.complete');
+    Route::post('/orders/{order:reference}/reviews', [ReviewController::class, 'store'])->middleware('throttle:20,1')->name('reviews.store');
+    Route::get('/chat', [ChatController::class, 'show'])->name('chat.show');
+    Route::get('/chat/pesan', [ChatController::class, 'messages'])->name('chat.messages');
+    Route::post('/chat', [ChatController::class, 'store'])->middleware('throttle:30,1')->name('chat.store');
 });
 
 // Dibuka dari HP lewat QR, jadi tanpa login; hanya link bertanda tangan dari halaman pembayaran yang diterima.
@@ -71,6 +80,12 @@ Route::prefix('admin')->group(function (): void {
     Route::post('/login', [AdminSessionController::class, 'store'])->middleware('throttle:5,1')->name('admin.login');
     Route::middleware(['auth:web', 'can:manage-products'])->name('admin.')->group(function (): void {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
+        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+        Route::get('/chat', [AdminChatController::class, 'index'])->name('chat.index');
+        Route::get('/chat/{conversation}', [AdminChatController::class, 'show'])->name('chat.show');
+        Route::get('/chat/{conversation}/pesan', [AdminChatController::class, 'messages'])->name('chat.messages');
+        Route::post('/chat/{conversation}', [AdminChatController::class, 'store'])->middleware('throttle:60,1')->name('chat.store');
         Route::get('/reports/orders', [AdminOrderReportController::class, 'index'])->name('reports.orders');
         Route::get('/reports/orders/export', [AdminOrderReportController::class, 'export'])->name('reports.orders.export');
         Route::post('/logout', [AdminSessionController::class, 'destroy'])->name('logout');

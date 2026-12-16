@@ -74,6 +74,17 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** Pembeli boleh memberi rating setelah pesanan selesai. */
+    public function canBeReviewed(): bool
+    {
+        return $this->status === 'selesai' && $this->user_id !== null;
+    }
+
     public function shipmentEvents(): HasMany
     {
         return $this->hasMany(ShipmentEvent::class)->orderBy('happened_at')->orderBy('id');
